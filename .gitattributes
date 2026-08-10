@@ -1,0 +1,10 @@
+# Aggregate CSVs preserve their exact exported bytes and hashes, including the
+# original CRLF line endings.
+results/**/*.csv binary
+
+# Markdown hard line breaks and generated requirement files may end in a
+# deliberate blank line; do not report them as patch whitespace errors.
+*.md whitespace=-trailing-space,-blank-at-eof
+*.txt whitespace=-blank-at-eof
+LICENSE whitespace=-blank-at-eof
+.env.example whitespace=-blank-at-eof

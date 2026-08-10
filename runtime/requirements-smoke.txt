@@ -1,0 +1,11 @@
+# Runtime shared by zero-shot smoke inference jobs.
+# PyTorch and CUDA are provided by the pinned NVIDIA PyTorch base image.
+transformers==4.57.3
+accelerate==1.12.0
+huggingface-hub==0.36.0
+tokenizers==0.22.1
+safetensors==0.7.0
+pillow==11.3.0
+scikit-learn==1.7.2
+jsonschema==4.25.1
+sentencepiece==0.2.1

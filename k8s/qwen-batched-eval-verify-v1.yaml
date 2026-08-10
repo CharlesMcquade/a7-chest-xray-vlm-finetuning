@@ -1,0 +1,54 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-batched-eval-verify-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-batched-eval-verify-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-batched-eval-verify-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: verify
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /workspace/runtime/a7-train-v1/bin/python
+            - /opt/a7/validate_batched_scoring.py
+          args:
+            - --reference
+            - /workspace/runs/qwen-pilot-validation-v1/language-5e-5/predictions.jsonl
+            - --candidate
+            - /workspace/runs/qwen-batched-eval-smoke-v1/predictions.jsonl
+            - --output-dir
+            - /workspace/runs/qwen-batched-eval-verify-v1
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-batched-eval-verify-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

@@ -1,0 +1,62 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+hf-token*
+wandb-key*
+secrets.yaml
+*.pem
+*.key
+kubeconfig*
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Large or access-controlled research artifacts
+data/
+datasets/
+models/
+checkpoints/
+runs/
+predictions/
+embeddings/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.arrow
+*.jsonl
+
+# Chest X-ray images and archives
+*.png
+*.jpg
+*.jpeg
+*.dicom
+*.dcm
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Local/generated files
+.DS_Store
+tmp/
+build/
+dist/
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Explicitly retained release figures and aggregate histories
+!results/**/*.png
+!results/**/*.jsonl

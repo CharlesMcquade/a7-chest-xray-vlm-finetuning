@@ -1,0 +1,82 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-batched-eval-smoke-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-batched-eval-smoke-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-batched-eval-smoke-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: h100
+      containers:
+        - name: score
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /workspace/runtime/a7-train-v1/bin/python
+            - /opt/a7/binary_logit_eval.py
+          args:
+            - --model
+            - qwen
+            - --model-path
+            - /workspace/models/Qwen/Qwen3-VL-8B-Instruct
+            - --adapter-path
+            - /workspace/runs/qwen-qlora-pilots-v2/language-5e-5/adapter-final
+            - --manifest
+            - /workspace/datasets/nih-chestxray14/prepared/v2/validation_balanced_500.jsonl
+            - --output-dir
+            - /workspace/runs/qwen-batched-eval-smoke-v1
+            - --condition
+            - real
+            - --prompt-variant
+            - standard
+            - --max-examples
+            - "10"
+            - --batch-size
+            - "8"
+            - --load-in-4bit
+            - --seed
+            - "380"
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_DATASETS_OFFLINE
+              value: "1"
+            - name: TOKENIZERS_PARALLELISM
+              value: "false"
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+          resources:
+            requests:
+              cpu: "12"
+              memory: 64Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "24"
+              memory: 128Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-continuous-score-code-v2
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

@@ -1,0 +1,87 @@
+{
+  "comparison": [
+    {
+      "learning_rate": 5e-05,
+      "macro_auprc": 0.1713373137424683,
+      "macro_auroc": 0.7490383286773215,
+      "macro_f1_at_0_5": 0.04827586206896552,
+      "mean_brier": 0.0439571418419392,
+      "mean_ece_10_bin": 0.030061250681962182,
+      "mean_yes_no_pair_mass": 0.9992887137080041,
+      "name": "language-control",
+      "predictions_sha256": "bcb0db91f71f351faa86de5e5ff2be3e1f7d89382f65129f0f4e19c1860a3339",
+      "results_sha256": "66799cb7bee9ad82807222d05849d5f1bcdc3d416ad91949da8196c1e0ad2a47",
+      "scope": "language",
+      "training_summary_sha256": "6f667e62ca663e361de8a61181c1625c4afd23f0caef5993a3b53fc88bc4fb5b"
+    },
+    {
+      "learning_rate": 5e-05,
+      "macro_auprc": 0.16743520017920563,
+      "macro_auroc": 0.7486491458759602,
+      "macro_f1_at_0_5": 0.04827586206896552,
+      "mean_brier": 0.04416538313492805,
+      "mean_ece_10_bin": 0.031768555809678294,
+      "mean_yes_no_pair_mass": 0.9992766746309697,
+      "name": "language-merger",
+      "predictions_sha256": "f3c8087a6b06863f16c799575952eefe3e69b5cb71b828d1ec64cf7197f359ca",
+      "results_sha256": "df2a262c5b4a8708bc5c5344f9dcd7857873abfe9cc351873e465da3903a893d",
+      "scope": "language_merger",
+      "training_summary_sha256": "66a3644e5faad9c9709e00b95ffef2401643701499a1092e9737785f9842b4b7"
+    },
+    {
+      "learning_rate": 2e-05,
+      "macro_auprc": 0.16686713185527713,
+      "macro_auroc": 0.7429034972381444,
+      "macro_f1_at_0_5": 0.03793103448275862,
+      "mean_brier": 0.043692192539967444,
+      "mean_ece_10_bin": 0.01617900387564896,
+      "mean_yes_no_pair_mass": 0.9994726367921197,
+      "name": "vision4-low",
+      "predictions_sha256": "52baa48961d29f920f13572c85e9c9b99e448bfddda94815ae18c317874479be",
+      "results_sha256": "ca33c97ca3eb29d4b552ce144e94228cb3429da2aff47d87433404090caa6f29",
+      "scope": "language_merger_vision4",
+      "training_summary_sha256": "0e98ba9851620ff15e5ccced6ee3171236ee4e732a952655caeeb9f19c876b63"
+    },
+    {
+      "learning_rate": 5e-05,
+      "macro_auprc": 0.17954959193927142,
+      "macro_auroc": 0.7550149365083864,
+      "macro_f1_at_0_5": 0.038834951456310676,
+      "mean_brier": 0.042654961658160885,
+      "mean_ece_10_bin": 0.017022433237685767,
+      "mean_yes_no_pair_mass": 0.9993785879850152,
+      "name": "vision4-standard",
+      "predictions_sha256": "1b4c5076273bc06b49c550e3fce07286f51c47904a459281e053bd67dc5b06e9",
+      "results_sha256": "f77e556fe687fc030acc5622f75cc381cd9ec2edb4003e25387635c791477239",
+      "scope": "language_merger_vision4",
+      "training_summary_sha256": "6120221b26adb2645793ffb7f703d0ad4337d3c59c7d5ec65d2f00c38b47ffc7"
+    }
+  ],
+  "generated_at": "2026-07-31T05:02:08.460733+00:00",
+  "protocol": "qwen-followup-v1",
+  "selected_recipe": {
+    "learning_rate": 5e-05,
+    "macro_auprc": 0.17954959193927142,
+    "macro_auroc": 0.7550149365083864,
+    "macro_f1_at_0_5": 0.038834951456310676,
+    "mean_brier": 0.042654961658160885,
+    "mean_ece_10_bin": 0.017022433237685767,
+    "mean_yes_no_pair_mass": 0.9993785879850152,
+    "name": "vision4-standard",
+    "predictions_sha256": "1b4c5076273bc06b49c550e3fce07286f51c47904a459281e053bd67dc5b06e9",
+    "results_sha256": "f77e556fe687fc030acc5622f75cc381cd9ec2edb4003e25387635c791477239",
+    "scope": "language_merger_vision4",
+    "training_summary_sha256": "6120221b26adb2645793ffb7f703d0ad4337d3c59c7d5ec65d2f00c38b47ffc7"
+  },
+  "selection_rule": {
+    "primary": "maximum pilot-validation macro AUPRC",
+    "tiebreakers": [
+      "maximum macro AUROC",
+      "minimum mean Brier score",
+      "lexicographic recipe name"
+    ]
+  },
+  "validation_examples": 1011,
+  "validation_manifest": "/workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/pilot_validation_natural.jsonl",
+  "validation_manifest_sha256": "c6bcc3baefc6cfda421112f69cd5facb5d793e5ab03a563c8d3fb1425674d89f"
+}

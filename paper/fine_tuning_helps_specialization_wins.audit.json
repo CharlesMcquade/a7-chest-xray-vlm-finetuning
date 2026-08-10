@@ -1,0 +1,55 @@
+{
+  "citation_counts": {
+    "1": 3,
+    "10": 2,
+    "2": 3,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+  },
+  "evidence_sha256": {
+    "followup_specialist_comparison.json": "d2244fafc3b39f6479746d326b75987495e886c9f6f21be88f6f8963edb9ef6a",
+    "qwen_followup_comparison.json": "7e0c6fad690ef9aa15eaed0f7ac852bdb20fbebd9363c6d0836f927cdf83b376",
+    "qwen_followup_results.json": "06232456f9e7698871b3726de466ffdb2bf1e3e678d718a2c1277ba332e02737",
+    "qwen_shuffled_results.json": "d2322365a8c150a6e298fe42adac2534efaac8054c6458de5fc86e352efbec3d",
+    "qwen_training_summary.json": "57f97f39673c2d8cd3cf2e56d5b8b8b175eacc1ddc46ca919ae00a50fca39098"
+  },
+  "first_person_singular": [],
+  "manuscript_sha256": "d6d76fae29be1481a50a83ff4df27d2b9c2c62958fd72c7eb3ebd6591204f8b6",
+  "manuscript_word_count": 4931,
+  "page_count": 7,
+  "page_size_points": [
+    612.0,
+    792.0
+  ],
+  "pdf_sha256": "6f0d59e737a7d4846ca0e679f52cee7899867739e7339d3421da6a72b2ccaa09",
+  "required_sections": [
+    "1 INTRODUCTION",
+    "2 RELATED WORK",
+    "3 DATA AND TASK",
+    "4 METHODS",
+    "5 RESULTS",
+    "6 DISCUSSION",
+    "7 LIMITATIONS",
+    "8 REPRODUCIBILITY AND ARTIFACTS",
+    "9 CONCLUSION",
+    "REFERENCES"
+  ],
+  "status": "pass",
+  "style_flags": [],
+  "unresolved_tokens": [],
+  "unsupported_claim_language": [],
+  "validated_build_tokens": [
+    "COHORT_TABLE",
+    "CONFIRMATION_TABLE",
+    "CONTROL_TABLE",
+    "FINDING_DELTA_FIGURE",
+    "MODEL_TABLE",
+    "PAIRED_COMPARISON_FIGURE",
+    "WORKFLOW_FIGURE"
+  ]
+}

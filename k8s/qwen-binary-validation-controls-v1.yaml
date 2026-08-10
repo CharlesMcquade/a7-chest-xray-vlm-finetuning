@@ -1,0 +1,96 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-binary-validation-controls-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-binary-validation-controls-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completions: 4
+  parallelism: 4
+  completionMode: Indexed
+  backoffLimitPerIndex: 0
+  maxFailedIndexes: 0
+  activeDeadlineSeconds: 7200
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-binary-validation-controls-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: h100
+      containers:
+        - name: score
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              names=(shuffled-standard blank-standard real-clinical real-direct)
+              conditions=(shuffled blank real real)
+              prompts=(standard standard clinical direct)
+              name="${names[$JOB_COMPLETION_INDEX]}"
+              condition="${conditions[$JOB_COMPLETION_INDEX]}"
+              prompt="${prompts[$JOB_COMPLETION_INDEX]}"
+              selection=/workspace/runs/qwen-binary-checkpoint-selection-v1/qwen_checkpoint_selection.json
+              step=$(/workspace/runtime/a7-train-v1/bin/python -c 'import json,sys; print(json.load(open(sys.argv[1]))["selected_checkpoint"]["step"])' "${selection}")
+              adapter="/workspace/runs/qwen-binary-full-v1/checkpoints/checkpoint-${step}"
+              test -f /workspace/runs/qwen-binary-checkpoint-selection-v1/COMPLETE
+              test -f "${adapter}/adapter_config.json"
+              exec /workspace/runtime/a7-train-v1/bin/python \
+                /opt/a7/binary_logit_eval.py \
+                --model qwen \
+                --model-path /workspace/models/Qwen/Qwen3-VL-8B-Instruct \
+                --adapter-path "${adapter}" \
+                --manifest /workspace/datasets/nih-chestxray14/prepared/v2/validation_balanced_500.jsonl \
+                --output-dir "/workspace/runs/qwen-binary-validation-controls-v1/${name}" \
+                --condition "${condition}" \
+                --prompt-variant "${prompt}" \
+                --load-in-4bit \
+                --seed 380
+          env:
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_DATASETS_OFFLINE
+              value: "1"
+            - name: TOKENIZERS_PARALLELISM
+              value: "false"
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+            - name: PYTORCH_CUDA_ALLOC_CONF
+              value: expandable_segments:True
+          resources:
+            requests:
+              cpu: "12"
+              memory: 64Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "24"
+              memory: 128Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-continuous-score-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

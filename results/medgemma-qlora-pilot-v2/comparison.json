@@ -1,0 +1,34 @@
+{
+  "adapted": {
+    "exact_set_match_at_0_5": 0.24,
+    "macro_auprc": 0.28812924493806846,
+    "macro_auroc": 0.593940865587207,
+    "macro_f1_at_0_5": 0.3185787545787545,
+    "salvage_valid_rate": 1.0,
+    "strict_valid_rate": 1.0
+  },
+  "baseline": {
+    "exact_set_match_at_0_5": 0.18,
+    "macro_auprc": 0.2619465599759717,
+    "macro_auroc": 0.5570237286700701,
+    "macro_f1_at_0_5": 0.27826330532212884,
+    "salvage_valid_rate": 1.0,
+    "strict_valid_rate": 0.0
+  },
+  "checks": {
+    "macro_f1_within_guardrail": true,
+    "parse_rate_at_least_minimum": true,
+    "same_example_count": true,
+    "strict_validity_did_not_regress": true
+  },
+  "delta": {
+    "exact_set_match_at_0_5": 0.06,
+    "macro_auprc": 0.026182684962096747,
+    "macro_auroc": 0.03691713691713694,
+    "macro_f1_at_0_5": 0.04031544925662567,
+    "salvage_valid_rate": 0.0,
+    "strict_valid_rate": 1.0
+  },
+  "generated_at": "2026-07-30T21:54:52.494523+00:00",
+  "passed": true
+}

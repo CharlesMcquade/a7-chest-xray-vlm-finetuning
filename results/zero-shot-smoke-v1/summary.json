@@ -1,0 +1,195 @@
+{
+  "decision_gate": {
+    "expected_examples_per_model": 50,
+    "failures": [],
+    "minimum_generative_parse_rate": 0.95,
+    "name": "zero_shot_smoke",
+    "passed": true
+  },
+  "generated_at": "2026-07-30T21:33:37.224283+00:00",
+  "interpretation": {
+    "formal_test_result": false,
+    "official_test_split_used": false,
+    "scope": "class-enriched 50-image derived-validation smoke sample",
+    "thresholds_locked": false
+  },
+  "models": {
+    "medgemma": {
+      "environment": {
+        "cuda": "12.9",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "python": "3.12.3",
+        "torch": "2.8.0a0+5228986c39.nv25.06",
+        "transformers": "4.57.3",
+        "visible_devices": null
+      },
+      "generated_at": "2026-07-30T21:32:40.748858+00:00",
+      "manifest": "/workspace/datasets/nih-chestxray14/prepared/v1/smoke_50.jsonl",
+      "metrics": {
+        "exact_set_match_at_0_5": 0.18,
+        "examples": 50,
+        "macro_auprc": 0.2619465599759717,
+        "macro_auroc": 0.5570237286700701,
+        "macro_f1_at_0_5": 0.27826330532212884,
+        "mean_latency_seconds": 0.9692122365404066,
+        "per_finding": {
+          "atelectasis": {
+            "auprc": 0.2523981900452489,
+            "auroc": 0.4781704781704782,
+            "f1_at_0_5": 0.26666666666666666,
+            "positives": 13
+          },
+          "cardiomegaly": {
+            "auprc": 0.16083333333333336,
+            "auroc": 0.5029761904761905,
+            "f1_at_0_5": 0.14285714285714285,
+            "positives": 8
+          },
+          "effusion": {
+            "auprc": 0.3767032967032967,
+            "auroc": 0.683991683991684,
+            "f1_at_0_5": 0.5294117647058824,
+            "positives": 13
+          },
+          "mass": {
+            "auprc": 0.2909090909090909,
+            "auroc": 0.5454545454545454,
+            "f1_at_0_5": 0.16666666666666666,
+            "positives": 11
+          },
+          "pneumothorax": {
+            "auprc": 0.22888888888888886,
+            "auroc": 0.5745257452574527,
+            "f1_at_0_5": 0.2857142857142857,
+            "positives": 9
+          }
+        },
+        "salvage_valid_outputs": 50,
+        "salvage_valid_rate": 1.0,
+        "strict_valid_outputs": 0,
+        "strict_valid_rate": 0.0
+      },
+      "model": "medgemma",
+      "model_path": "/workspace/models/google/medgemma-27b-it",
+      "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f"
+    },
+    "medsiglip": {
+      "environment": {
+        "cuda": "12.9",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "python": "3.12.3",
+        "torch": "2.8.0a0+5228986c39.nv25.06",
+        "transformers": "4.57.3",
+        "visible_devices": null
+      },
+      "generated_at": "2026-07-30T21:31:43.565638+00:00",
+      "manifest": "/workspace/datasets/nih-chestxray14/prepared/v1/smoke_50.jsonl",
+      "metrics": {
+        "exact_set_match_at_0_5": 0.2,
+        "examples": 50,
+        "macro_auprc": 0.43112892698845523,
+        "macro_auroc": 0.671866108146596,
+        "macro_f1_at_0_5": 0.42023484505402087,
+        "mean_latency_seconds": 0.03118165275976935,
+        "per_finding": {
+          "atelectasis": {
+            "auprc": 0.5576209052453396,
+            "auroc": 0.7463617463617463,
+            "f1_at_0_5": 0.5365853658536586,
+            "positives": 13
+          },
+          "cardiomegaly": {
+            "auprc": 0.31101703779679307,
+            "auroc": 0.5863095238095238,
+            "f1_at_0_5": 0.20689655172413793,
+            "positives": 8
+          },
+          "effusion": {
+            "auprc": 0.5268809538040307,
+            "auroc": 0.7536382536382537,
+            "f1_at_0_5": 0.55,
+            "positives": 13
+          },
+          "mass": {
+            "auprc": 0.5173288342484844,
+            "auroc": 0.745920745920746,
+            "f1_at_0_5": 0.5,
+            "positives": 11
+          },
+          "pneumothorax": {
+            "auprc": 0.24279690384762845,
+            "auroc": 0.52710027100271,
+            "f1_at_0_5": 0.3076923076923077,
+            "positives": 9
+          }
+        },
+        "salvage_valid_outputs": 50,
+        "salvage_valid_rate": 1.0,
+        "strict_valid_outputs": 50,
+        "strict_valid_rate": 1.0
+      },
+      "model": "medsiglip",
+      "model_path": "/workspace/models/google/medsiglip-448",
+      "model_revision": "9cea28a1a1195f665105faa6e8544c112fd960a4"
+    },
+    "qwen": {
+      "environment": {
+        "cuda": "12.9",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "python": "3.12.3",
+        "torch": "2.8.0a0+5228986c39.nv25.06",
+        "transformers": "4.57.3",
+        "visible_devices": null
+      },
+      "generated_at": "2026-07-30T21:31:52.580544+00:00",
+      "manifest": "/workspace/datasets/nih-chestxray14/prepared/v1/smoke_50.jsonl",
+      "metrics": {
+        "exact_set_match_at_0_5": 0.24,
+        "examples": 50,
+        "macro_auprc": 0.22827149321266968,
+        "macro_auroc": 0.5214137214137214,
+        "macro_f1_at_0_5": 0.10666666666666666,
+        "mean_latency_seconds": 0.3798626035201596,
+        "per_finding": {
+          "atelectasis": {
+            "auprc": 0.30289592760180994,
+            "auroc": 0.5821205821205822,
+            "f1_at_0_5": 0.4,
+            "positives": 13
+          },
+          "cardiomegaly": {
+            "auprc": 0.16,
+            "auroc": 0.5,
+            "f1_at_0_5": 0.0,
+            "positives": 8
+          },
+          "effusion": {
+            "auprc": 0.2784615384615385,
+            "auroc": 0.524948024948025,
+            "f1_at_0_5": 0.13333333333333333,
+            "positives": 13
+          },
+          "mass": {
+            "auprc": 0.22,
+            "auroc": 0.5,
+            "f1_at_0_5": 0.0,
+            "positives": 11
+          },
+          "pneumothorax": {
+            "auprc": 0.18,
+            "auroc": 0.5,
+            "f1_at_0_5": 0.0,
+            "positives": 9
+          }
+        },
+        "salvage_valid_outputs": 50,
+        "salvage_valid_rate": 1.0,
+        "strict_valid_outputs": 50,
+        "strict_valid_rate": 1.0
+      },
+      "model": "qwen",
+      "model_path": "/workspace/models/Qwen/Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+project:
+  title: "Does Medical Pretraining Help a VLM Read Chest X-rays?"
+  due: "2026-08-10T23:59:00-05:00"
+  intended_use: "course research prototype"
+  clinical_use: false
+
+data:
+  primary_dataset: "NIH ChestX-ray14"
+  source: "https://nihcc.app.box.com/v/ChestXray-NIHCC"
+  local_root: "data/nih_chestxray14"
+  use_patient_level_splits: true
+  touch_mimic_data: false
+  provisional_findings:
+    - atelectasis
+    - cardiomegaly
+    - effusion
+    - mass
+    - pneumothorax
+  finding_lock_rule:
+    min_positive_training_examples: 500
+    max_findings: 5
+  smoke_examples: 50
+  initial_train_examples: 2000
+
+model:
+  primary: "google/medgemma-27b-it"
+  general_control: "Qwen/Qwen3-VL-8B-Instruct"
+  encoder_baseline: "google/medsiglip-448"
+  optional_tiny_baseline: "HuggingFaceTB/SmolVLM2-2.2B-Instruct"
+  adaptation: "LoRA_or_QLoRA"
+  freeze_vision_encoder_initially: true
+  deterministic_formal_decoding: true
+
+infrastructure:
+  cluster: "kubernetes-gpu-cluster"
+  kube_context: "set-locally"
+  namespace: "a7-radiology-vlm"
+  workspace_pvc: "a7-radiology-workspace"
+  workspace_capacity: "500Gi"
+  storage_class: "replace-with-rwx-storage-class"
+  download_node_pool: "cpu"
+  training_node_pool: "h100"
+  training_gpu_shape: "8x H100 80GB"
+
+evaluation:
+  optimization_metrics:
+    - training_loss
+    - validation_loss
+    - training_answer_token_accuracy
+    - validation_answer_token_accuracy
+  primary_metrics:
+    - macro_auroc
+    - macro_auprc
+    - macro_f1
+    - exact_set_match
+    - invalid_output_rate
+  reliability_metrics:
+    - brier_score
+    - expected_calibration_error
+    - prompt_paraphrase_disagreement
+  required_controls:
+    - image_shuffle
+    - null_or_blank_image
+  optional_external_evaluation: "NIH radiologist-adjudicated labels"
+
+tracking:
+  system_of_record: "PVC JSON JSONL CSV Markdown and checkpoint artifacts"
+  training_history:
+    - trainer_state_json
+    - training_summary_json
+    - training_history_jsonl
+    - training_curve_csv
+    - validation_curve_csv
+  prediction_history:
+    - raw_predictions_jsonl
+    - per_finding_metrics_json
+    - checkpoint_comparison_csv
+    - checkpoint_selection_json
+  external_service: "Weights & Biases"
+  wandb_entity: "coreweave1"
+  wandb_project: "ai-w380h-radiology-vlm"
+  wandb_project_url: "https://wandb.ai/coreweave1/ai-w380h-radiology-vlm"
+  backfilled_run_url: "https://wandb.ai/coreweave1/ai-w380h-radiology-vlm/runs/stz23lr0"
+  wandb_policy:
+    enable_for_future_runs: true
+    completed_run_backfilled: true
+    live_logging_for_next_run: true
+    upload_only_public_nih_artifacts: true
+    keep_pvc_artifacts_authoritative: true
+    required_secret: "WANDB_API_KEY"
+    backfill_current_run_from: "training_history.jsonl"
+
+decision_gates:
+  - name: metadata_audit
+    pass_when: "patient IDs, label counts, and official split membership validate"
+  - name: zero_shot_smoke
+    pass_when: "50 images complete and at least 95 percent of outputs parse"
+  - name: first_finetune
+    pass_when: "training is stable and validation output validity does not regress"
+  - name: formal_lock
+    pass_when: "prompts, findings, thresholds, and checkpoint-selection rule are frozen"
+  - name: checkpoint_selection
+    pass_when: "strict JSON validity is at least 95 percent; maximize macro-AUPRC, then macro-AUROC, then prefer the earlier checkpoint"

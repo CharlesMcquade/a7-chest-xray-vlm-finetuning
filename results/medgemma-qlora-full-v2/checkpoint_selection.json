@@ -1,0 +1,123 @@
+{
+  "baseline_results_path": "/workspace/runs/zero-shot-smoke-v1/medgemma/results.json",
+  "comparison": [
+    {
+      "adapter_path": null,
+      "exact_set_match_at_0_5": 0.18,
+      "examples": 50,
+      "macro_auprc": 0.2619465599759717,
+      "macro_auroc": 0.5570237286700701,
+      "macro_f1_at_0_5": 0.27826330532212884,
+      "mean_latency_seconds": 0.9692122365404066,
+      "name": "zero_shot",
+      "results_sha256": "8dbbe683bdeea10e3b2e667119e74eddcb96c227f21ca0c3e4a5a45211274e81",
+      "salvage_valid_rate": 1.0,
+      "step": null,
+      "strict_valid_rate": 0.0
+    },
+    {
+      "adapter_path": "/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-100",
+      "exact_set_match_at_0_5": 0.3,
+      "examples": 50,
+      "macro_auprc": 0.3447675935175935,
+      "macro_auroc": 0.6464829181292596,
+      "macro_f1_at_0_5": 0.42796963946869065,
+      "mean_latency_seconds": 1.0753096772798745,
+      "name": "checkpoint_100",
+      "results_sha256": "c7a57396dbd7ecbb5e500d9458ebc4f0e286d58de4a93e08203aa9f684adf981",
+      "salvage_valid_rate": 1.0,
+      "step": 100,
+      "strict_valid_rate": 1.0
+    },
+    {
+      "adapter_path": "/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-200",
+      "exact_set_match_at_0_5": 0.28,
+      "examples": 50,
+      "macro_auprc": 0.2972049062049062,
+      "macro_auroc": 0.6197483008458619,
+      "macro_f1_at_0_5": 0.395420594945213,
+      "mean_latency_seconds": 1.1753821703799623,
+      "name": "checkpoint_200",
+      "results_sha256": "39105e208ba860c91d2c8ac595401ac8e006a0ed0335bae56e52696bbf5473f0",
+      "salvage_valid_rate": 1.0,
+      "step": 200,
+      "strict_valid_rate": 1.0
+    },
+    {
+      "adapter_path": "/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-300",
+      "exact_set_match_at_0_5": 0.28,
+      "examples": 50,
+      "macro_auprc": 0.314493265993266,
+      "macro_auroc": 0.6181387836875641,
+      "macro_f1_at_0_5": 0.37057347670250895,
+      "mean_latency_seconds": 1.121761989639781,
+      "name": "checkpoint_300",
+      "results_sha256": "bfb4e9aac6ad879aad606bc7e5ccdeff9b64c5fc157f2205b22edc5492c1a26e",
+      "salvage_valid_rate": 1.0,
+      "step": 300,
+      "strict_valid_rate": 1.0
+    },
+    {
+      "adapter_path": "/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-400",
+      "exact_set_match_at_0_5": 0.26,
+      "examples": 50,
+      "macro_auprc": 0.2978403467877152,
+      "macro_auroc": 0.6109725951189366,
+      "macro_f1_at_0_5": 0.35495754245754246,
+      "mean_latency_seconds": 1.0572567869802878,
+      "name": "checkpoint_400",
+      "results_sha256": "e65a91d96aed10e15c68532e0da44cbfd2882cb0c459f8ae2d1c5ff4f6936a96",
+      "salvage_valid_rate": 1.0,
+      "step": 400,
+      "strict_valid_rate": 1.0
+    },
+    {
+      "adapter_path": "/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-500",
+      "exact_set_match_at_0_5": 0.26,
+      "examples": 50,
+      "macro_auprc": 0.2871772244849168,
+      "macro_auroc": 0.6007594974058389,
+      "macro_f1_at_0_5": 0.3455795817086139,
+      "mean_latency_seconds": 1.1099182462796306,
+      "name": "checkpoint_500",
+      "results_sha256": "5cbf2eed8e44d62931d70a6dce3c908f799f92a1146ab2907af3777a2690ffa5",
+      "salvage_valid_rate": 1.0,
+      "step": 500,
+      "strict_valid_rate": 1.0
+    }
+  ],
+  "delta_from_zero_shot": {
+    "exact_set_match_at_0_5": 0.12,
+    "macro_auprc": 0.08282103354162179,
+    "macro_auroc": 0.08945918945918951,
+    "macro_f1_at_0_5": 0.14970633414656181,
+    "strict_valid_rate": 1.0
+  },
+  "generated_at": "2026-07-30T22:19:12.844196+00:00",
+  "selected_checkpoint": {
+    "adapter_path": "/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-100",
+    "exact_set_match_at_0_5": 0.3,
+    "examples": 50,
+    "macro_auprc": 0.3447675935175935,
+    "macro_auroc": 0.6464829181292596,
+    "macro_f1_at_0_5": 0.42796963946869065,
+    "mean_latency_seconds": 1.0753096772798745,
+    "name": "checkpoint_100",
+    "results_sha256": "c7a57396dbd7ecbb5e500d9458ebc4f0e286d58de4a93e08203aa9f684adf981",
+    "salvage_valid_rate": 1.0,
+    "step": 100,
+    "strict_valid_rate": 1.0
+  },
+  "selection_rule": {
+    "guardrail": "strict_valid_rate >= 0.95",
+    "primary": "maximum macro_auprc",
+    "tiebreakers": [
+      "maximum macro_auroc",
+      "earliest checkpoint"
+    ]
+  },
+  "training_points": 500,
+  "training_summary_path": "/workspace/runs/medgemma-qlora-full-v2/training_summary.json",
+  "training_summary_sha256": "b3839055129067c74b6855af2d129527a058fa55fb2240ff479fe7f5fabab391",
+  "validation_points": 5
+}

@@ -1,0 +1,165 @@
+{
+  "artifacts": {
+    "linear_probe": "/workspace/runs/medsiglip-probe-lock-v1/linear_probe.npz",
+    "linear_probe_sha256": "35673f7647b710ba115e030d55432ac89b6577562caa176b496f96279eb40632",
+    "train_embedding_shards": {
+      "0": "b7e68a69f388de814aa9c8cc7d4edf4824784c0366839a18bd13ee6af7b38b7d",
+      "1": "d56c47caa83d3a2d8cccaeb764a4bca7a334629cd2249d81748ed2430eee37e0",
+      "2": "a3f34e83c5c8fdda21f28dc954ee03d96f12027093b558f03d5ea7e944114e52",
+      "3": "3760a943105a5e4046c95dba6335259b613e88c1526f09df2cdc2664754116e1",
+      "4": "5dfa78d38566ab042842515b9698c90792144c70f316b33d2c63d8363fe4d93b",
+      "5": "a336350750f6067d4a293a607004b058270e3e6e730d874e93e3ac2145b3d6c2",
+      "6": "1d71114cf87cc37b4aa2273a54edb48b6543edd871851e4b3622729e76cd3e38",
+      "7": "1672cc77fcdca1fe9608eb4b251e59b1393b5da3668dd160a3f982ec813255bf"
+    },
+    "train_manifest": "/workspace/datasets/nih-chestxray14/prepared/v2/train_balanced_2000.jsonl",
+    "train_manifest_sha256": "d0237c5a7cd145adca8d86374af546e6ed03b1a7a8f8f2036fab4762a7062481",
+    "validation_embedding_shards": {
+      "0": "a66ef53a99729c0baa908cd30f51f5cbc9a1e9a526aaa48eb7d130962358467e",
+      "1": "0f6bf47cde0267e412e2a5f13466c4b613dbbe900866ac2b673b077e027c9c1f",
+      "2": "56ef205e99667418b1b72fc05ec54ce4c91c23fac52ec09d6a95f9c49901f9c2",
+      "3": "bcd8536a8c62da77329153f0c94ba4f64f1a504083b3fb010f09a54f98f01224",
+      "4": "3fcba52cacf60874d62770a7285549568370860baab68805b12a38f6a809012a",
+      "5": "6ce0094586bd638463e87e2db8100d0bc344ac4145f6b90940292740b078ec19",
+      "6": "019abe07922376ae4f06ba6bd9376594eae4f38a589c133327c2c42200a85296",
+      "7": "58d6d1b4efa952db964b9c6af7da8e6cb646f23948d8977d56ebdecc2f3f1329"
+    },
+    "validation_manifest": "/workspace/datasets/nih-chestxray14/prepared/v2/validation_balanced_500.jsonl",
+    "validation_manifest_sha256": "bb64f632b55754dc616c5f9827bf8733d60c5fad40d9284f224bc4474f1c1b33"
+  },
+  "c_grid_results": [
+    {
+      "C": 0.01,
+      "macro_auprc": 0.5185615136994643,
+      "macro_auroc": 0.795074228252983,
+      "macro_f1": 0.5472182399786334
+    },
+    {
+      "C": 0.1,
+      "macro_auprc": 0.5748056379647714,
+      "macro_auroc": 0.8254742594614085,
+      "macro_f1": 0.577931990305323
+    },
+    {
+      "C": 1.0,
+      "macro_auprc": 0.6008065837392494,
+      "macro_auroc": 0.8401396208888392,
+      "macro_f1": 0.5927642757574566
+    },
+    {
+      "C": 10.0,
+      "macro_auprc": 0.5906497604036537,
+      "macro_auroc": 0.8345203883294908,
+      "macro_f1": 0.5944845019916075
+    }
+  ],
+  "checks": {
+    "all_validation_labels_have_two_classes": true,
+    "model_revision_consistent": true,
+    "patient_splits_disjoint": true,
+    "scores_finite": true,
+    "train_and_validation_manifests_verified": true
+  },
+  "decision": "PASS",
+  "findings": [
+    "atelectasis",
+    "cardiomegaly",
+    "effusion",
+    "mass",
+    "pneumothorax"
+  ],
+  "formal_test_authorized": true,
+  "generated_at": "2026-07-31T00:00:47.426860+00:00",
+  "model": {
+    "class_weight": "balanced",
+    "classifier": "one logistic regression per finding",
+    "embedding_l2_normalized": true,
+    "encoder": "google/medsiglip-448",
+    "encoder_frozen": true,
+    "max_iter": 2000,
+    "model_revision": "9cea28a1a1195f665105faa6e8544c112fd960a4",
+    "selected_C": 1.0,
+    "solver": "lbfgs"
+  },
+  "official_test_split_used": false,
+  "selection_rule": "maximize validation macro-AUPRC, then macro-AUROC, then prefer smaller C",
+  "threshold_rule": "maximize validation F1; ties prefer sensitivity, then specificity, then the higher threshold",
+  "thresholds": {
+    "atelectasis": 0.5416678131711423,
+    "cardiomegaly": 0.4908471390567164,
+    "effusion": 0.65264374932162,
+    "mass": 0.7419284457143848,
+    "pneumothorax": 0.5085122809295527
+  },
+  "validation_metrics": {
+    "macro_auprc": 0.6008065837392494,
+    "macro_auroc": 0.8401396208888392,
+    "macro_f1": 0.5927642757574566,
+    "mean_brier": 0.15917796400382883,
+    "mean_ece_10_bin": 0.2011271244927813,
+    "per_finding": {
+      "atelectasis": {
+        "auprc": 0.5397808951869815,
+        "auroc": 0.7962046204620462,
+        "brier": 0.18446028721143992,
+        "ece_10_bin": 0.2343712692845193,
+        "f1": 0.5193798449612403,
+        "precision": 0.41358024691358025,
+        "sensitivity": 0.6979166666666666,
+        "specificity": 0.7648514851485149,
+        "threshold": 0.5416678131711423
+      },
+      "cardiomegaly": {
+        "auprc": 0.6795116978994569,
+        "auroc": 0.9118732154887556,
+        "brier": 0.0940890118632624,
+        "ece_10_bin": 0.12740792668495377,
+        "f1": 0.6704545454545454,
+        "precision": 0.5728155339805825,
+        "sensitivity": 0.8082191780821918,
+        "specificity": 0.8969555035128806,
+        "threshold": 0.4908471390567164
+      },
+      "effusion": {
+        "auprc": 0.6557817934142466,
+        "auroc": 0.8244855472816078,
+        "brier": 0.1722720216995274,
+        "ece_10_bin": 0.15967428949204557,
+        "f1": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "sensitivity": 0.6666666666666666,
+        "specificity": 0.8729281767955801,
+        "threshold": 0.65264374932162
+      },
+      "mass": {
+        "auprc": 0.5940696209417855,
+        "auroc": 0.8320132569374229,
+        "brier": 0.17977456582045767,
+        "ece_10_bin": 0.25355452004477363,
+        "f1": 0.5679012345679012,
+        "precision": 0.6052631578947368,
+        "sensitivity": 0.5348837209302325,
+        "specificity": 0.927536231884058,
+        "threshold": 0.7419284457143848
+      },
+      "pneumothorax": {
+        "auprc": 0.5348889112537769,
+        "auroc": 0.8361214642743636,
+        "brier": 0.1652939334244567,
+        "ece_10_bin": 0.23062761695761433,
+        "f1": 0.5394190871369294,
+        "precision": 0.41139240506329117,
+        "sensitivity": 0.7831325301204819,
+        "specificity": 0.7769784172661871,
+        "threshold": 0.5085122809295527
+      }
+    },
+    "thresholds": {
+      "atelectasis": 0.5416678131711423,
+      "cardiomegaly": 0.4908471390567164,
+      "effusion": 0.65264374932162,
+      "mass": 0.7419284457143848,
+      "pneumothorax": 0.5085122809295527
+    }
+  }
+}

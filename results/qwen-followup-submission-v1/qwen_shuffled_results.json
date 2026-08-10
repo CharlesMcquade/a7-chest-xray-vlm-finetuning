@@ -1,0 +1,95 @@
+{
+  "adapter_path": "/workspace/runs/qwen-followup-full-v1/checkpoints/checkpoint-780",
+  "batch_size": 1,
+  "condition": "shuffled",
+  "environment": {
+    "cuda": "12.9",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "peak_cuda_allocated_gib": 7.586,
+    "peak_cuda_reserved_gib": 7.975,
+    "python": "3.12.3",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "transformers": "4.57.3",
+    "visible_devices": null
+  },
+  "generated_at": "2026-07-31T06:40:53.811375+00:00",
+  "load_in_4bit": true,
+  "manifest": "/workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/validation_natural.jsonl",
+  "metrics": {
+    "exact_set_match_at_0_5": 0.769576059850374,
+    "examples": 2005,
+    "macro_auprc": 0.047879099691434175,
+    "macro_auroc": 0.4948424416218847,
+    "macro_f1_at_0_5": 0.016172506738544472,
+    "mean_brier": 0.052308721598114574,
+    "mean_ece_10_bin": 0.04668820516705661,
+    "mean_latency_seconds_per_image": 0.8521049145072933,
+    "mean_yes_no_pair_mass": 0.9997396594746749,
+    "per_finding": {
+      "atelectasis": {
+        "auprc": 0.09736341585076452,
+        "auroc": 0.5008095845575714,
+        "brier": 0.1038806052220245,
+        "ece_10_bin": 0.09465795065185746,
+        "f1_at_0_5": 0.009433962264150943,
+        "mean_score_negative": 0.1392556128899188,
+        "mean_score_positive": 0.14232209706142623,
+        "positives": 191,
+        "prevalence": 0.09526184538653366
+      },
+      "cardiomegaly": {
+        "auprc": 0.02393067046311595,
+        "auroc": 0.5468605937672875,
+        "brier": 0.017557908766704444,
+        "ece_10_bin": 0.016163100295251892,
+        "f1_at_0_5": 0.0,
+        "mean_score_negative": 0.032470326052938966,
+        "mean_score_positive": 0.041682821684375856,
+        "positives": 33,
+        "prevalence": 0.016458852867830425
+      },
+      "effusion": {
+        "auprc": 0.06967247924911407,
+        "auroc": 0.5267857142857143,
+        "brier": 0.08625163961236387,
+        "ece_10_bin": 0.09471589850907461,
+        "f1_at_0_5": 0.07142857142857142,
+        "mean_score_negative": 0.10942363378922176,
+        "mean_score_positive": 0.10971146443844738,
+        "positives": 133,
+        "prevalence": 0.06633416458852869
+      },
+      "mass": {
+        "auprc": 0.03580807287812056,
+        "auroc": 0.48871928572468937,
+        "brier": 0.036329598360603704,
+        "ece_10_bin": 0.013848034612035508,
+        "f1_at_0_5": 0.0,
+        "mean_score_negative": 0.04930802989720281,
+        "mean_score_positive": 0.047937740506210795,
+        "positives": 71,
+        "prevalence": 0.03541147132169576
+      },
+      "pneumothorax": {
+        "auprc": 0.012620860016055765,
+        "auroc": 0.41103702977416084,
+        "brier": 0.017523856028876336,
+        "ece_10_bin": 0.014056041767063581,
+        "f1_at_0_5": 0.0,
+        "mean_score_negative": 0.02972863102025091,
+        "mean_score_positive": 0.01606600351571556,
+        "positives": 31,
+        "prevalence": 0.015461346633416459
+      }
+    }
+  },
+  "model": "qwen",
+  "model_path": "/workspace/models/Qwen/Qwen3-VL-8B-Instruct",
+  "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "no_token_id": 8996,
+  "num_shards": 1,
+  "prompt_variant": "standard",
+  "seed": 380,
+  "shard_index": 0,
+  "yes_token_id": 14004
+}

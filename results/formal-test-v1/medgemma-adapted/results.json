@@ -1,0 +1,199 @@
+{
+  "bootstrap_95_ci": {
+    "macro_auprc": {
+      "lower_95": 0.28067326480571664,
+      "median": 0.29623905379889115,
+      "upper_95": 0.31058939499714167
+    },
+    "macro_auroc": {
+      "lower_95": 0.7715082852384847,
+      "median": 0.7802318482318293,
+      "upper_95": 0.7884866124159831
+    },
+    "method": "patient-block percentile bootstrap",
+    "per_finding": {
+      "atelectasis": {
+        "auprc": {
+          "lower_95": 0.17413652054497983,
+          "median": 0.18855846217457048,
+          "upper_95": 0.20901114248328564
+        },
+        "auroc": {
+          "lower_95": 0.6425443927080481,
+          "median": 0.6583328414783545,
+          "upper_95": 0.6737600612548776
+        }
+      },
+      "cardiomegaly": {
+        "auprc": {
+          "lower_95": 0.17421868668835538,
+          "median": 0.2132065155079762,
+          "upper_95": 0.2578998031969221
+        },
+        "auroc": {
+          "lower_95": 0.8273127974593533,
+          "median": 0.8466455352489519,
+          "upper_95": 0.8635996822673271
+        }
+      },
+      "effusion": {
+        "auprc": {
+          "lower_95": 0.4381582493678926,
+          "median": 0.4665736378771081,
+          "upper_95": 0.4932397652095117
+        },
+        "auroc": {
+          "lower_95": 0.7995345971328225,
+          "median": 0.8099267430995805,
+          "upper_95": 0.8208363014018428
+        }
+      },
+      "mass": {
+        "auprc": {
+          "lower_95": 0.16682902368400662,
+          "median": 0.19916944445582874,
+          "upper_95": 0.2338491724725631
+        },
+        "auroc": {
+          "lower_95": 0.6946969524616603,
+          "median": 0.7209059474010882,
+          "upper_95": 0.7422120625447143
+        }
+      },
+      "pneumothorax": {
+        "auprc": {
+          "lower_95": 0.3657976114442451,
+          "median": 0.41007823650298614,
+          "upper_95": 0.44996353893416097
+        },
+        "auroc": {
+          "lower_95": 0.855046463716127,
+          "median": 0.8661972005487413,
+          "upper_95": 0.8781896535908162
+        }
+      }
+    },
+    "replicates": 500,
+    "seed": 380
+  },
+  "dataset": "NIH ChestX-ray14",
+  "exact_set_match": 0.296530707923113,
+  "examples": 25596,
+  "formal_lock_path": "/workspace/runs/formal-lock-v1/formal_evaluation_lock.json",
+  "formal_lock_sha256": "bfc49c4c0dad5b208845712cb655f1066df95d37f25a00112571a5e19c11582d",
+  "generated_at": "2026-07-30T23:54:40.019697+00:00",
+  "macro_auprc": 0.29490561165065454,
+  "macro_auroc": 0.7799220132606641,
+  "macro_f1": 0.35436196124896985,
+  "manifest_path": "/workspace/datasets/nih-chestxray14/prepared/formal-v1/official_test.jsonl",
+  "manifest_sha256": "91986eeb49134c3daf7bbf6063d6be04f955130240f52e275bb57dcf032fbd08",
+  "mean_brier": 0.4527325567571101,
+  "mean_ece_10_bin": 0.4782133187503319,
+  "model_name": "medgemma-27b-checkpoint-100",
+  "official_test_split_used": true,
+  "patients": 2797,
+  "per_finding": {
+    "atelectasis": {
+      "auprc": 0.18936965266266673,
+      "auroc": 0.658468723756855,
+      "brier": 0.8063248250917071,
+      "ece_10_bin": 0.8290466860713982,
+      "f1": 0.28465075541931245,
+      "false_negative": 679,
+      "false_positive": 12389,
+      "positives": 3279,
+      "precision": 0.17346053772766695,
+      "prevalence": 0.12810595405532113,
+      "sensitivity": 0.7929246721561451,
+      "specificity": 0.4448626607518932,
+      "threshold": 0.9924227595329285,
+      "true_negative": 9928,
+      "true_positive": 2600
+    },
+    "cardiomegaly": {
+      "auprc": 0.21178411215665727,
+      "auroc": 0.8460350466943075,
+      "brier": 0.543158942458344,
+      "ece_10_bin": 0.5842992010891467,
+      "f1": 0.27527405602923266,
+      "false_negative": 391,
+      "false_positive": 3179,
+      "positives": 1069,
+      "precision": 0.17578428830697435,
+      "prevalence": 0.04176433817784029,
+      "sensitivity": 0.6342376052385407,
+      "specificity": 0.8703877359644473,
+      "threshold": 0.9986749291419983,
+      "true_negative": 21348,
+      "true_positive": 678
+    },
+    "effusion": {
+      "auprc": 0.4664193938755218,
+      "auroc": 0.8100059393492026,
+      "brier": 0.3263190171577682,
+      "ece_10_bin": 0.3351311669932134,
+      "f1": 0.49372384937238495,
+      "false_negative": 941,
+      "false_positive": 6682,
+      "positives": 4658,
+      "precision": 0.35743821521300123,
+      "prevalence": 0.18198155961869042,
+      "sensitivity": 0.7979819665092315,
+      "specificity": 0.6808673225714013,
+      "threshold": 0.9324532747268677,
+      "true_negative": 14256,
+      "true_positive": 3717
+    },
+    "mass": {
+      "auprc": 0.19649259878025532,
+      "auroc": 0.7189213152598033,
+      "brier": 0.39417567560306765,
+      "ece_10_bin": 0.4396511468801594,
+      "f1": 0.247007299270073,
+      "false_negative": 902,
+      "false_positive": 4256,
+      "positives": 1748,
+      "precision": 0.1658173265386123,
+      "prevalence": 0.06829192061259572,
+      "sensitivity": 0.4839816933638444,
+      "specificity": 0.8215363971821537,
+      "threshold": 0.9669140577316284,
+      "true_negative": 19592,
+      "true_positive": 846
+    },
+    "pneumothorax": {
+      "auprc": 0.41046230077817175,
+      "auroc": 0.866179041243152,
+      "brier": 0.1936843234746635,
+      "ece_10_bin": 0.20293839271774178,
+      "f1": 0.47115384615384615,
+      "false_negative": 607,
+      "false_positive": 4013,
+      "positives": 2665,
+      "precision": 0.33898863449184646,
+      "prevalence": 0.10411783091107986,
+      "sensitivity": 0.7722326454033771,
+      "specificity": 0.82499672931839,
+      "threshold": 0.8807970285415649,
+      "true_negative": 18918,
+      "true_positive": 2058
+    }
+  },
+  "prediction_shard_sha256": {
+    "0": "7549263531ad9c535017f84744c25e759458ebe362e6c5b84278c7593155c51a",
+    "1": "54bc2efc3a959141c739fa6ae3ba731746b6e4e824fe783694918dc834121600",
+    "2": "d3307ecd67b36520951ff81529a76670159e63b8ddcb31bad9d62da80a0773e4",
+    "3": "ea4d736116f7c548a35e8c091a5af32cafd04a33bfb321b50783cb7ab16481cd",
+    "4": "1ddef0c8c34342cb942d0397ace25ed2583ff297e948efd82029ed42e3ca9df2",
+    "5": "ef5f8be50fc70f74545c629e652cdbb08022d08ba4eb29a77fad71b386e2cfa7",
+    "6": "42318932654381af26e688f195ae44fe661a5fb9bcec3c8ce8991d8c26f68605",
+    "7": "bb058ddbe5b051dcd76720dd5ac53efadfc778872ea7be3d3630fb97bc81aa21"
+  },
+  "thresholds": {
+    "atelectasis": 0.9924227595329285,
+    "cardiomegaly": 0.9986749291419983,
+    "effusion": 0.9324532747268677,
+    "mass": 0.9669140577316284,
+    "pneumothorax": 0.8807970285415649
+  }
+}

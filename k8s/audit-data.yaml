@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nih-data-audit-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: nih-data-audit
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nih-data-audit
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: audit
+          image: python:3.12-slim
+          command:
+            - python
+            - /opt/a7/audit_nih.py
+          args:
+            - --metadata-dir
+            - /workspace/datasets/nih-chestxray14/metadata-mirror
+            - --images-root
+            - /workspace/datasets/nih-chestxray14/extracted
+            - --output-dir
+            - /workspace/datasets/nih-chestxray14/prepared/v1
+            - --findings
+            - Atelectasis
+            - Cardiomegaly
+            - Effusion
+            - Mass
+            - Pneumothorax
+            - --seed
+            - "380"
+            - --validation-fraction
+            - "0.15"
+            - --smoke-size
+            - "50"
+            - --initial-train-size
+            - "2000"
+            - --min-positive-training-examples
+            - "500"
+          resources:
+            requests:
+              cpu: "2"
+              memory: 2Gi
+            limits:
+              cpu: "8"
+              memory: 8Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-audit-code
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

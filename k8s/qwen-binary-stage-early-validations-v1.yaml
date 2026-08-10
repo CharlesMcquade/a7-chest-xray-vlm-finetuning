@@ -1,0 +1,64 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-binary-stage-early-validations-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-binary-stage-early-validations-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-binary-stage-early-validations-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: stage
+          image: alpine:3.21
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -euc
+          args:
+            - |
+              root=/workspace/runs/qwen-binary-checkpoint-validation-v1
+              test ! -e "${root}"
+              mkdir -p "${root}"
+              for step in 500 1000 1500 2000 2500; do
+                source="/workspace/runs/qwen-binary-single-checkpoint${step}-early-v1"
+                target="${root}/step-${step}"
+                test -f "${source}/COMPLETE"
+                test -f "${source}/results.json"
+                test -f "${source}/predictions.jsonl"
+                cp -a "${source}" "${target}"
+                source_results="$(sha256sum "${source}/results.json" | cut -d ' ' -f 1)"
+                target_results="$(sha256sum "${target}/results.json" | cut -d ' ' -f 1)"
+                source_predictions="$(sha256sum "${source}/predictions.jsonl" | cut -d ' ' -f 1)"
+                target_predictions="$(sha256sum "${target}/predictions.jsonl" | cut -d ' ' -f 1)"
+                test "${source_results}" = "${target_results}"
+                test "${source_predictions}" = "${target_predictions}"
+                printf 'source=%s\nresults_sha256=%s\npredictions_sha256=%s\n' \
+                  "${source}" "${source_results}" "${source_predictions}" \
+                  > "${target}/STAGED_FROM"
+              done
+              date -u +%Y-%m-%dT%H:%M:%SZ > "${root}/COMPLETE"
+          resources:
+            requests:
+              cpu: "2"
+              memory: 2Gi
+            limits:
+              cpu: "4"
+              memory: 4Gi
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

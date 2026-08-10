@@ -1,0 +1,66 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-followup-specialist-compare-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-followup-specialist-compare-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-followup-specialist-compare-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: compare
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /workspace/runtime/a7-train-v1/bin/python
+            - /opt/a7/compare_followup_specialists.py
+          args:
+            - --manifest
+            - /workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/confirmation_natural.jsonl
+            - --new-qwen-root
+            - /workspace/runs/qwen-followup-confirmation-new-v1
+            - --old-qwen-root
+            - /workspace/runs/qwen-followup-confirmation-old-v1
+            - --medgemma-root
+            - /workspace/runs/medgemma-followup-confirmation-v1
+            - --medsiglip-predictions
+            - /workspace/runs/medsiglip-followup-confirmation-v1/predictions.jsonl
+            - --output-dir
+            - /workspace/runs/qwen-followup-specialist-comparison-v1
+            - --num-shards
+            - "8"
+            - --bootstrap-replicates
+            - "1000"
+            - --seed
+            - "380"
+          resources:
+            requests:
+              cpu: "8"
+              memory: 16Gi
+            limits:
+              cpu: "16"
+              memory: 32Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-qwen-followup-specialist-compare-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: a7-zero-shot-smoke-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: a7-zero-shot-smoke
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completionMode: Indexed
+  completions: 3
+  parallelism: 3
+  backoffLimitPerIndex: 1
+  activeDeadlineSeconds: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: a7-zero-shot-smoke
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: h100
+      containers:
+        - name: inference
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              test -f /workspace/runtime/a7-v1/READY
+              case "${JOB_COMPLETION_INDEX}" in
+                0)
+                  model=medsiglip
+                  model_path=/workspace/models/google/medsiglip-448
+                  ;;
+                1)
+                  model=qwen
+                  model_path=/workspace/models/Qwen/Qwen3-VL-8B-Instruct
+                  ;;
+                2)
+                  model=medgemma
+                  model_path=/workspace/models/google/medgemma-27b-it
+                  ;;
+                *)
+                  echo "Unexpected completion index: ${JOB_COMPLETION_INDEX}" >&2
+                  exit 2
+                  ;;
+              esac
+              exec /workspace/runtime/a7-v1/bin/python \
+                /opt/a7/smoke_inference.py \
+                --model "${model}" \
+                --model-path "${model_path}" \
+                --manifest /workspace/datasets/nih-chestxray14/prepared/v1/smoke_50.jsonl \
+                --output-dir "/workspace/runs/zero-shot-smoke-v1/${model}" \
+                --max-examples 50 \
+                --max-new-tokens 96
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_DATASETS_OFFLINE
+              value: "1"
+            - name: TOKENIZERS_PARALLELISM
+              value: "false"
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+          resources:
+            requests:
+              cpu: "8"
+              memory: 64Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "16"
+              memory: 128Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-smoke-code
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

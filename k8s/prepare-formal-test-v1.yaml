@@ -1,0 +1,56 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: prepare-formal-test-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: prepare-formal-test-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: prepare-formal-test-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: prepare
+          image: python:3.12.11-slim@sha256:27f90d79cc85e9b7b2560063ef44fa0e9eaae7a7c3f5a9f74563065c5477cc24
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - /opt/a7/prepare_formal_test.py
+          args:
+            - --lock-file
+            - /workspace/runs/formal-lock-v1/formal_evaluation_lock.json
+            - --metadata-dir
+            - /workspace/datasets/nih-chestxray14/metadata-mirror
+            - --images-root
+            - /workspace/datasets/nih-chestxray14/extracted
+            - --output-dir
+            - /workspace/datasets/nih-chestxray14/prepared/formal-v1
+          resources:
+            requests:
+              cpu: "2"
+              memory: 2Gi
+            limits:
+              cpu: "8"
+              memory: 8Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-formal-test-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

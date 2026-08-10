@@ -1,0 +1,82 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-followup-confirmation-aggregate-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-followup-confirmation-aggregate-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completions: 2
+  parallelism: 2
+  completionMode: Indexed
+  backoffLimitPerIndex: 0
+  maxFailedIndexes: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-followup-confirmation-aggregate-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: aggregate
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              names=(new old)
+              model_names=(qwen3-vl-8b-followup qwen3-vl-8b-prior)
+              input_roots=(qwen-followup-confirmation-new-v1 qwen-followup-confirmation-old-v1)
+              lock_files=(/workspace/runs/qwen-followup-lock-v1/qwen_followup_lock.json /workspace/runs/qwen-binary-lock-v1/qwen_evaluation_lock.json)
+              name="${names[$JOB_COMPLETION_INDEX]}"
+              model="${model_names[$JOB_COMPLETION_INDEX]}"
+              input="${input_roots[$JOB_COMPLETION_INDEX]}"
+              lock="${lock_files[$JOB_COMPLETION_INDEX]}"
+              exec /workspace/runtime/a7-train-v1/bin/python \
+                /opt/a7/aggregate_formal_test.py \
+                --model-name "${model}" \
+                --input-root "/workspace/runs/${input}" \
+                --manifest /workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/confirmation_natural.jsonl \
+                --lock-file "${lock}" \
+                --authorization-file /workspace/runs/qwen-followup-lock-v1/qwen_followup_lock.json \
+                --authorization-key confirmation_authorized \
+                --evaluation-split qwen_followup_confirmation \
+                --expected-examples 5003 \
+                --output-dir "/workspace/runs/qwen-followup-confirmation-summary-v1/${name}" \
+                --num-shards 8 \
+                --bootstrap-replicates 1000 \
+                --seed 380
+          env:
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+          resources:
+            requests:
+              cpu: "8"
+              memory: 16Gi
+            limits:
+              cpu: "16"
+              memory: 32Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-formal-aggregate-code-v2
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

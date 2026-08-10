@@ -1,0 +1,86 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nih-chestxray14-download
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: nih-chestxray14-download
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completionMode: Indexed
+  completions: 12
+  parallelism: 4
+  backoffLimitPerIndex: 4
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nih-chestxray14-download
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: download
+          image: alpine/curl:8.14.1
+          command:
+            - /bin/sh
+            - -eu
+            - -c
+          args:
+            - |
+              case "${JOB_COMPLETION_INDEX}" in
+                0) name="images_001.tar.gz"; url="https://nihcc.box.com/shared/static/vfk49d74nhbxq3nqjg0900w5nvkorp5c.gz" ;;
+                1) name="images_002.tar.gz"; url="https://nihcc.box.com/shared/static/i28rlmbvmfjbl8p2n3ril0pptcmcu9d1.gz" ;;
+                2) name="images_003.tar.gz"; url="https://nihcc.box.com/shared/static/f1t00wrtdk94satdfb9olcolqx20z2jp.gz" ;;
+                3) name="images_004.tar.gz"; url="https://nihcc.box.com/shared/static/0aowwzs5lhjrceb3qp67ahp0rd1l1etg.gz" ;;
+                4) name="images_005.tar.gz"; url="https://nihcc.box.com/shared/static/v5e3goj22zr6h8tzualxfsqlqaygfbsn.gz" ;;
+                5) name="images_006.tar.gz"; url="https://nihcc.box.com/shared/static/asi7ikud9jwnkrnkj99jnpfkjdes7l6l.gz" ;;
+                6) name="images_007.tar.gz"; url="https://nihcc.box.com/shared/static/jn1b4mw4n6lnh74ovmcjb8y48h8xj07n.gz" ;;
+                7) name="images_008.tar.gz"; url="https://nihcc.box.com/shared/static/tvpxmn7qyrgl0w8wfh9kqfjskv6nmm1j.gz" ;;
+                8) name="images_009.tar.gz"; url="https://nihcc.box.com/shared/static/upyy3ml7qdumlgk2rfcvlb9k6gvqq2pj.gz" ;;
+                9) name="images_010.tar.gz"; url="https://nihcc.box.com/shared/static/l6nilvfa9cg3s28tqv1qc1olm3gnz54p.gz" ;;
+                10) name="images_011.tar.gz"; url="https://nihcc.box.com/shared/static/hhq8fkdgvcari67vfhs7ppg2w6ni4jze.gz" ;;
+                11) name="images_012.tar.gz"; url="https://nihcc.box.com/shared/static/ioqwiy20ihqwyr8pf4c24eazhh281pbu.gz" ;;
+                *) echo "Unexpected completion index: ${JOB_COMPLETION_INDEX}" >&2; exit 2 ;;
+              esac
+
+              archive_dir="/workspace/datasets/nih-chestxray14/archives"
+              destination="${archive_dir}/${name}"
+              partial="${destination}.part"
+              mkdir -p "${archive_dir}"
+
+              if [ -f "${destination}" ] && gzip -t "${destination}"; then
+                echo "${name} is already complete"
+              else
+                rm -f "${destination}"
+                curl \
+                  --fail \
+                  --location \
+                  --retry 12 \
+                  --retry-all-errors \
+                  --retry-delay 5 \
+                  --continue-at - \
+                  --output "${partial}" \
+                  "${url}"
+                gzip -t "${partial}"
+                mv "${partial}" "${destination}"
+              fi
+
+              sha256sum "${destination}" > "${destination}.sha256"
+              date -u +"%Y-%m-%dT%H:%M:%SZ" > "${destination}.complete"
+              ls -lh "${destination}" "${destination}.sha256"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

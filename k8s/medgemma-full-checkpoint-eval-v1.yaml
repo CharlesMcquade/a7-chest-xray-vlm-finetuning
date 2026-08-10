@@ -1,0 +1,86 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: medgemma-full-checkpoint-eval-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: medgemma-full-checkpoint-eval-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completionMode: Indexed
+  completions: 5
+  parallelism: 5
+  backoffLimitPerIndex: 0
+  maxFailedIndexes: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: medgemma-full-checkpoint-eval-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: h100
+      containers:
+        - name: evaluate
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              test -f /workspace/runs/medgemma-qlora-full-v2/COMPLETE
+              steps=(100 200 300 400 500)
+              step="${steps[$JOB_COMPLETION_INDEX]}"
+              adapter="/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-${step}"
+              test -f "${adapter}/adapter_config.json"
+              exec /workspace/runtime/a7-train-v1/bin/python \
+                /opt/a7/smoke_inference.py \
+                --model medgemma \
+                --model-path /workspace/models/google/medgemma-27b-it \
+                --adapter-path "${adapter}" \
+                --manifest /workspace/datasets/nih-chestxray14/prepared/v1/smoke_50.jsonl \
+                --output-dir "/workspace/runs/medgemma-qlora-full-v2/checkpoint-eval/step-${step}" \
+                --max-examples 50 \
+                --max-new-tokens 96
+          env:
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_DATASETS_OFFLINE
+              value: "1"
+            - name: TOKENIZERS_PARALLELISM
+              value: "false"
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+          resources:
+            requests:
+              cpu: "8"
+              memory: 64Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "16"
+              memory: 128Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-full-checkpoint-eval-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

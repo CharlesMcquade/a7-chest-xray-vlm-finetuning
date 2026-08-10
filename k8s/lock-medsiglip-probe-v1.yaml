@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lock-medsiglip-probe-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: lock-medsiglip-probe-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1200
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: lock-medsiglip-probe-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: lock
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              for split in train validation
+              do
+                for shard in 0 1 2 3 4 5 6 7
+                do
+                  test -f "/workspace/runs/medsiglip-embeddings-v1/${split}/shard-${shard}/COMPLETE"
+                done
+              done
+              exec /workspace/runtime/a7-train-v1/bin/python \
+                /opt/a7/lock_medsiglip_probe.py \
+                --train-root /workspace/runs/medsiglip-embeddings-v1/train \
+                --validation-root /workspace/runs/medsiglip-embeddings-v1/validation \
+                --train-manifest /workspace/datasets/nih-chestxray14/prepared/v2/train_balanced_2000.jsonl \
+                --validation-manifest /workspace/datasets/nih-chestxray14/prepared/v2/validation_balanced_500.jsonl \
+                --output-dir /workspace/runs/medsiglip-probe-lock-v1 \
+                --num-shards 8 \
+                --c-grid 0.01 0.1 1.0 10.0 \
+                --seed 380
+          resources:
+            requests:
+              cpu: "8"
+              memory: 16Gi
+            limits:
+              cpu: "16"
+              memory: 32Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-medsiglip-probe-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

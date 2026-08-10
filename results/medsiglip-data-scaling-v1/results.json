@@ -1,0 +1,1019 @@
+{
+  "analysis": "validation-only MedSigLIP data-scaling sensitivity",
+  "artifacts": {
+    "lock_file": "/workspace/runs/medsiglip-probe-lock-v1/formal_evaluation_lock.json",
+    "lock_sha256": "659f98d2797d0dd2370830360120578e0f6b8e3ca09fc91d021e1d588bc489b1",
+    "train_embedding_shards": {
+      "0": "b7e68a69f388de814aa9c8cc7d4edf4824784c0366839a18bd13ee6af7b38b7d",
+      "1": "d56c47caa83d3a2d8cccaeb764a4bca7a334629cd2249d81748ed2430eee37e0",
+      "2": "a3f34e83c5c8fdda21f28dc954ee03d96f12027093b558f03d5ea7e944114e52",
+      "3": "3760a943105a5e4046c95dba6335259b613e88c1526f09df2cdc2664754116e1",
+      "4": "5dfa78d38566ab042842515b9698c90792144c70f316b33d2c63d8363fe4d93b",
+      "5": "a336350750f6067d4a293a607004b058270e3e6e730d874e93e3ac2145b3d6c2",
+      "6": "1d71114cf87cc37b4aa2273a54edb48b6543edd871851e4b3622729e76cd3e38",
+      "7": "1672cc77fcdca1fe9608eb4b251e59b1393b5da3668dd160a3f982ec813255bf"
+    },
+    "validation_embedding_shards": {
+      "0": "a66ef53a99729c0baa908cd30f51f5cbc9a1e9a526aaa48eb7d130962358467e",
+      "1": "0f6bf47cde0267e412e2a5f13466c4b613dbbe900866ac2b673b077e027c9c1f",
+      "2": "56ef205e99667418b1b72fc05ec54ce4c91c23fac52ec09d6a95f9c49901f9c2",
+      "3": "bcd8536a8c62da77329153f0c94ba4f64f1a504083b3fb010f09a54f98f01224",
+      "4": "3fcba52cacf60874d62770a7285549568370860baab68805b12a38f6a809012a",
+      "5": "6ce0094586bd638463e87e2db8100d0bc344ac4145f6b90940292740b078ec19",
+      "6": "019abe07922376ae4f06ba6bd9376594eae4f38a589c133327c2c42200a85296",
+      "7": "58d6d1b4efa952db964b9c6af7da8e6cb646f23948d8977d56ebdecc2f3f1329"
+    }
+  },
+  "checks": {
+    "all_scores_finite": true,
+    "locked_c_reused_without_retuning": true,
+    "test_labels_used": false,
+    "train_validation_patients_disjoint": true
+  },
+  "findings": [
+    "atelectasis",
+    "cardiomegaly",
+    "effusion",
+    "mass",
+    "pneumothorax"
+  ],
+  "generated_at": "2026-07-31T00:17:02.408185+00:00",
+  "locked_c": 1.0,
+  "official_test_split_used": false,
+  "repeats": [
+    {
+      "actual_images": 250,
+      "macro_auprc": 0.5581826015700977,
+      "macro_auroc": 0.8103169004180587,
+      "patients": 220,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5263118942924427,
+          "auroc": 0.7887015264026404
+        },
+        "cardiomegaly": {
+          "auprc": 0.6632641775022414,
+          "auroc": 0.8940361233197524
+        },
+        "effusion": {
+          "auprc": 0.6190197758267524,
+          "auroc": 0.8114340619745376
+        },
+        "mass": {
+          "auprc": 0.5243152489123499,
+          "auroc": 0.7909223682732278
+        },
+        "pneumothorax": {
+          "auprc": 0.45800191131670226,
+          "auroc": 0.7664904221201352
+        }
+      },
+      "scores_finite": true,
+      "seed": 380,
+      "target_images": 250
+    },
+    {
+      "actual_images": 250,
+      "macro_auprc": 0.498765520121901,
+      "macro_auroc": 0.7835326375083612,
+      "patients": 209,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.35061089428191833,
+          "auroc": 0.6892275165016502
+        },
+        "cardiomegaly": {
+          "auprc": 0.6530143036383244,
+          "auroc": 0.8970196657149273
+        },
+        "effusion": {
+          "auprc": 0.612523273422543,
+          "auroc": 0.8002041796781167
+        },
+        "mass": {
+          "auprc": 0.4810180078903534,
+          "auroc": 0.8068756319514662
+        },
+        "pneumothorax": {
+          "auprc": 0.3966611213763659,
+          "auroc": 0.7243361936956458
+        }
+      },
+      "scores_finite": true,
+      "seed": 381,
+      "target_images": 250
+    },
+    {
+      "actual_images": 250,
+      "macro_auprc": 0.5448861403797551,
+      "macro_auroc": 0.8093392619463822,
+      "patients": 206,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.4720793602372614,
+          "auroc": 0.7543058993399341
+        },
+        "cardiomegaly": {
+          "auprc": 0.6155981835835826,
+          "auroc": 0.8676333771775048
+        },
+        "effusion": {
+          "auprc": 0.6284368616678044,
+          "auroc": 0.8192008967891745
+        },
+        "mass": {
+          "auprc": 0.5451315782747561,
+          "auroc": 0.8158072126727334
+        },
+        "pneumothorax": {
+          "auprc": 0.4631847181353708,
+          "auroc": 0.7897489237525641
+        }
+      },
+      "scores_finite": true,
+      "seed": 382,
+      "target_images": 250
+    },
+    {
+      "actual_images": 250,
+      "macro_auprc": 0.5336721097224559,
+      "macro_auroc": 0.8022505908509613,
+      "patients": 217,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.47801804814155274,
+          "auroc": 0.7683580858085809
+        },
+        "cardiomegaly": {
+          "auprc": 0.6241974478370422,
+          "auroc": 0.8900580667928524
+        },
+        "effusion": {
+          "auprc": 0.6193395640585636,
+          "auroc": 0.811193850588518
+        },
+        "mass": {
+          "auprc": 0.4611041539727899,
+          "auroc": 0.7433996180204472
+        },
+        "pneumothorax": {
+          "auprc": 0.4857013346023313,
+          "auroc": 0.7982433330444079
+        }
+      },
+      "scores_finite": true,
+      "seed": 383,
+      "target_images": 250
+    },
+    {
+      "actual_images": 250,
+      "macro_auprc": 0.5105403268356792,
+      "macro_auroc": 0.7944659742171042,
+      "patients": 211,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.46009725858445666,
+          "auroc": 0.7514181105610561
+        },
+        "cardiomegaly": {
+          "auprc": 0.6044324409979706,
+          "auroc": 0.8784126271213628
+        },
+        "effusion": {
+          "auprc": 0.5723924094810627,
+          "auroc": 0.7950996877251982
+        },
+        "mass": {
+          "auprc": 0.4244143119158884,
+          "auroc": 0.7602797438490058
+        },
+        "pneumothorax": {
+          "auprc": 0.4913652131990177,
+          "auroc": 0.7871197018288982
+        }
+      },
+      "scores_finite": true,
+      "seed": 384,
+      "target_images": 250
+    },
+    {
+      "actual_images": 500,
+      "macro_auprc": 0.5780039527874974,
+      "macro_auroc": 0.8205192782867388,
+      "patients": 434,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.519311903428636,
+          "auroc": 0.7896039603960396
+        },
+        "cardiomegaly": {
+          "auprc": 0.6751804078307164,
+          "auroc": 0.8992974238875877
+        },
+        "effusion": {
+          "auprc": 0.6396437338493528,
+          "auroc": 0.8129554007526623
+        },
+        "mass": {
+          "auprc": 0.5755575345474606,
+          "auroc": 0.8114818559712391
+        },
+        "pneumothorax": {
+          "auprc": 0.4803261842813214,
+          "auroc": 0.789257750426165
+        }
+      },
+      "scores_finite": true,
+      "seed": 380,
+      "target_images": 500
+    },
+    {
+      "actual_images": 500,
+      "macro_auprc": 0.5486286784034295,
+      "macro_auroc": 0.81145449296324,
+      "patients": 418,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.4333130558789596,
+          "auroc": 0.756703795379538
+        },
+        "cardiomegaly": {
+          "auprc": 0.6723232953116205,
+          "auroc": 0.9010298033428507
+        },
+        "effusion": {
+          "auprc": 0.6227205952863678,
+          "auroc": 0.7992233165185363
+        },
+        "mass": {
+          "auprc": 0.5138068651681793,
+          "auroc": 0.8071284125379172
+        },
+        "pneumothorax": {
+          "auprc": 0.5009795803720205,
+          "auroc": 0.7931871370373581
+        }
+      },
+      "scores_finite": true,
+      "seed": 381,
+      "target_images": 500
+    },
+    {
+      "actual_images": 500,
+      "macro_auprc": 0.5762385482301325,
+      "macro_auroc": 0.8290320339357985,
+      "patients": 426,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5056887942062546,
+          "auroc": 0.7777176155115512
+        },
+        "cardiomegaly": {
+          "auprc": 0.678122686404664,
+          "auroc": 0.9133810272368548
+        },
+        "effusion": {
+          "auprc": 0.639021481761342,
+          "auroc": 0.8188405797101449
+        },
+        "mass": {
+          "auprc": 0.5589053523093193,
+          "auroc": 0.8211156049882036
+        },
+        "pneumothorax": {
+          "auprc": 0.4994544264690828,
+          "auroc": 0.8141053422322383
+        }
+      },
+      "scores_finite": true,
+      "seed": 382,
+      "target_images": 500
+    },
+    {
+      "actual_images": 500,
+      "macro_auprc": 0.5602843563161168,
+      "macro_auroc": 0.8172583014028997,
+      "patients": 423,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5158629526207716,
+          "auroc": 0.7880053630363036
+        },
+        "cardiomegaly": {
+          "auprc": 0.6354689727806117,
+          "auroc": 0.9028263450001603
+        },
+        "effusion": {
+          "auprc": 0.6244099218193896,
+          "auroc": 0.8154175674593642
+        },
+        "mass": {
+          "auprc": 0.5299754794382123,
+          "auroc": 0.7826367823840018
+        },
+        "pneumothorax": {
+          "auprc": 0.49570445492159887,
+          "auroc": 0.7974054491346682
+        }
+      },
+      "scores_finite": true,
+      "seed": 383,
+      "target_images": 500
+    },
+    {
+      "actual_images": 500,
+      "macro_auprc": 0.5647058253935653,
+      "macro_auroc": 0.8263953490975441,
+      "patients": 435,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5108738608321274,
+          "auroc": 0.7754744224422443
+        },
+        "cardiomegaly": {
+          "auprc": 0.6399982825584847,
+          "auroc": 0.9088255108915337
+        },
+        "effusion": {
+          "auprc": 0.6159549753907533,
+          "auroc": 0.8165385539274562
+        },
+        "mass": {
+          "auprc": 0.5171684233633332,
+          "auroc": 0.8073250196607122
+        },
+        "pneumothorax": {
+          "auprc": 0.539533584823128,
+          "auroc": 0.8238132385657738
+        }
+      },
+      "scores_finite": true,
+      "seed": 384,
+      "target_images": 500
+    },
+    {
+      "actual_images": 1000,
+      "macro_auprc": 0.5869875607765291,
+      "macro_auroc": 0.8246964072352329,
+      "patients": 865,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5178100866682084,
+          "auroc": 0.7879537953795379
+        },
+        "cardiomegaly": {
+          "auprc": 0.6675165490186208,
+          "auroc": 0.8974688011292546
+        },
+        "effusion": {
+          "auprc": 0.6532306976808717,
+          "auroc": 0.8156577788453839
+        },
+        "mass": {
+          "auprc": 0.5690809100665914,
+          "auroc": 0.8056959892146951
+        },
+        "pneumothorax": {
+          "auprc": 0.5272995604483531,
+          "auroc": 0.8167056716072925
+        }
+      },
+      "scores_finite": true,
+      "seed": 380,
+      "target_images": 1000
+    },
+    {
+      "actual_images": 1000,
+      "macro_auprc": 0.584840353745352,
+      "macro_auroc": 0.8269907572803554,
+      "patients": 860,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5173046964369651,
+          "auroc": 0.7859684405940592
+        },
+        "cardiomegaly": {
+          "auprc": 0.6740184499022368,
+          "auroc": 0.9096275384171185
+        },
+        "effusion": {
+          "auprc": 0.6645163190960902,
+          "auroc": 0.8219833453439026
+        },
+        "mass": {
+          "auprc": 0.5490232926753466,
+          "auroc": 0.8117346365576902
+        },
+        "pneumothorax": {
+          "auprc": 0.5193390106161216,
+          "auroc": 0.8056398254890064
+        }
+      },
+      "scores_finite": true,
+      "seed": 381,
+      "target_images": 1000
+    },
+    {
+      "actual_images": 1000,
+      "macro_auprc": 0.5880777451358153,
+      "macro_auroc": 0.8361172433691509,
+      "patients": 854,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5126798027586262,
+          "auroc": 0.7883147689768977
+        },
+        "cardiomegaly": {
+          "auprc": 0.6901062770357635,
+          "auroc": 0.9176798947739887
+        },
+        "effusion": {
+          "auprc": 0.6310403924928413,
+          "auroc": 0.8172591880855151
+        },
+        "mass": {
+          "auprc": 0.5928579787311828,
+          "auroc": 0.8298786653185035
+        },
+        "pneumothorax": {
+          "auprc": 0.5137042746606629,
+          "auroc": 0.8274536996908496
+        }
+      },
+      "scores_finite": true,
+      "seed": 382,
+      "target_images": 1000
+    },
+    {
+      "actual_images": 1000,
+      "macro_auprc": 0.5841348242013513,
+      "macro_auroc": 0.8345356530032421,
+      "patients": 852,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5354971436801005,
+          "auroc": 0.795121699669967
+        },
+        "cardiomegaly": {
+          "auprc": 0.654947902238153,
+          "auroc": 0.9079272400628791
+        },
+        "effusion": {
+          "auprc": 0.6424073822068761,
+          "auroc": 0.8258867803667226
+        },
+        "mass": {
+          "auprc": 0.5695883213307797,
+          "auroc": 0.8080833614200651
+        },
+        "pneumothorax": {
+          "auprc": 0.5182333715508475,
+          "auroc": 0.8356591834965763
+        }
+      },
+      "scores_finite": true,
+      "seed": 383,
+      "target_images": 1000
+    },
+    {
+      "actual_images": 1000,
+      "macro_auprc": 0.5761618285584716,
+      "macro_auroc": 0.8321933263814586,
+      "patients": 878,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5177520835657877,
+          "auroc": 0.7830806518151815
+        },
+        "cardiomegaly": {
+          "auprc": 0.6478050262127794,
+          "auroc": 0.9108787013570305
+        },
+        "effusion": {
+          "auprc": 0.6264448521319707,
+          "auroc": 0.8214028344943549
+        },
+        "mass": {
+          "auprc": 0.5496987377314584,
+          "auroc": 0.8086450960566228
+        },
+        "pneumothorax": {
+          "auprc": 0.5391084431503621,
+          "auroc": 0.8369593481841032
+        }
+      },
+      "scores_finite": true,
+      "seed": 384,
+      "target_images": 1000
+    },
+    {
+      "actual_images": 2000,
+      "macro_auprc": 0.6008065837392494,
+      "macro_auroc": 0.8401396208888392,
+      "patients": 1718,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5397808951869815,
+          "auroc": 0.7962046204620462
+        },
+        "cardiomegaly": {
+          "auprc": 0.6795116978994569,
+          "auroc": 0.9118732154887556
+        },
+        "effusion": {
+          "auprc": 0.6557817934142466,
+          "auroc": 0.8244855472816078
+        },
+        "mass": {
+          "auprc": 0.5940696209417855,
+          "auroc": 0.8320132569374229
+        },
+        "pneumothorax": {
+          "auprc": 0.5348889112537769,
+          "auroc": 0.8361214642743636
+        }
+      },
+      "scores_finite": true,
+      "seed": 380,
+      "target_images": 2000
+    },
+    {
+      "actual_images": 2000,
+      "macro_auprc": 0.6008065837392494,
+      "macro_auroc": 0.8401396208888392,
+      "patients": 1718,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5397808951869815,
+          "auroc": 0.7962046204620462
+        },
+        "cardiomegaly": {
+          "auprc": 0.6795116978994569,
+          "auroc": 0.9118732154887556
+        },
+        "effusion": {
+          "auprc": 0.6557817934142466,
+          "auroc": 0.8244855472816078
+        },
+        "mass": {
+          "auprc": 0.5940696209417855,
+          "auroc": 0.8320132569374229
+        },
+        "pneumothorax": {
+          "auprc": 0.5348889112537769,
+          "auroc": 0.8361214642743636
+        }
+      },
+      "scores_finite": true,
+      "seed": 381,
+      "target_images": 2000
+    },
+    {
+      "actual_images": 2000,
+      "macro_auprc": 0.6008065837392494,
+      "macro_auroc": 0.8401396208888392,
+      "patients": 1718,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5397808951869815,
+          "auroc": 0.7962046204620462
+        },
+        "cardiomegaly": {
+          "auprc": 0.6795116978994569,
+          "auroc": 0.9118732154887556
+        },
+        "effusion": {
+          "auprc": 0.6557817934142466,
+          "auroc": 0.8244855472816078
+        },
+        "mass": {
+          "auprc": 0.5940696209417855,
+          "auroc": 0.8320132569374229
+        },
+        "pneumothorax": {
+          "auprc": 0.5348889112537769,
+          "auroc": 0.8361214642743636
+        }
+      },
+      "scores_finite": true,
+      "seed": 382,
+      "target_images": 2000
+    },
+    {
+      "actual_images": 2000,
+      "macro_auprc": 0.6008065837392494,
+      "macro_auroc": 0.8401396208888392,
+      "patients": 1718,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5397808951869815,
+          "auroc": 0.7962046204620462
+        },
+        "cardiomegaly": {
+          "auprc": 0.6795116978994569,
+          "auroc": 0.9118732154887556
+        },
+        "effusion": {
+          "auprc": 0.6557817934142466,
+          "auroc": 0.8244855472816078
+        },
+        "mass": {
+          "auprc": 0.5940696209417855,
+          "auroc": 0.8320132569374229
+        },
+        "pneumothorax": {
+          "auprc": 0.5348889112537769,
+          "auroc": 0.8361214642743636
+        }
+      },
+      "scores_finite": true,
+      "seed": 383,
+      "target_images": 2000
+    },
+    {
+      "actual_images": 2000,
+      "macro_auprc": 0.6008065837392494,
+      "macro_auroc": 0.8401396208888392,
+      "patients": 1718,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.5397808951869815,
+          "auroc": 0.7962046204620462
+        },
+        "cardiomegaly": {
+          "auprc": 0.6795116978994569,
+          "auroc": 0.9118732154887556
+        },
+        "effusion": {
+          "auprc": 0.6557817934142466,
+          "auroc": 0.8244855472816078
+        },
+        "mass": {
+          "auprc": 0.5940696209417855,
+          "auroc": 0.8320132569374229
+        },
+        "pneumothorax": {
+          "auprc": 0.5348889112537769,
+          "auroc": 0.8361214642743636
+        }
+      },
+      "scores_finite": true,
+      "seed": 384,
+      "target_images": 2000
+    }
+  ],
+  "sampling": "whole-patient groups sampled without replacement within each repeat; all images from a selected patient are retained",
+  "seeds": [
+    380,
+    381,
+    382,
+    383,
+    384
+  ],
+  "summary": {
+    "1000": {
+      "actual_images": {
+        "maximum": 1000.0,
+        "median": 1000.0,
+        "minimum": 1000.0
+      },
+      "macro_auprc": {
+        "maximum": 0.5880777451358153,
+        "median": 0.584840353745352,
+        "minimum": 0.5761618285584716
+      },
+      "macro_auroc": {
+        "maximum": 0.8361172433691509,
+        "median": 0.8321933263814586,
+        "minimum": 0.8246964072352329
+      },
+      "patients": {
+        "maximum": 878.0,
+        "median": 860.0,
+        "minimum": 852.0
+      },
+      "per_finding": {
+        "atelectasis": {
+          "auprc": {
+            "maximum": 0.5354971436801005,
+            "median": 0.5177520835657877,
+            "minimum": 0.5126798027586262
+          },
+          "auroc": {
+            "maximum": 0.795121699669967,
+            "median": 0.7879537953795379,
+            "minimum": 0.7830806518151815
+          }
+        },
+        "cardiomegaly": {
+          "auprc": {
+            "maximum": 0.6901062770357635,
+            "median": 0.6675165490186208,
+            "minimum": 0.6478050262127794
+          },
+          "auroc": {
+            "maximum": 0.9176798947739887,
+            "median": 0.9096275384171185,
+            "minimum": 0.8974688011292546
+          }
+        },
+        "effusion": {
+          "auprc": {
+            "maximum": 0.6645163190960902,
+            "median": 0.6424073822068761,
+            "minimum": 0.6264448521319707
+          },
+          "auroc": {
+            "maximum": 0.8258867803667226,
+            "median": 0.8214028344943549,
+            "minimum": 0.8156577788453839
+          }
+        },
+        "mass": {
+          "auprc": {
+            "maximum": 0.5928579787311828,
+            "median": 0.5690809100665914,
+            "minimum": 0.5490232926753466
+          },
+          "auroc": {
+            "maximum": 0.8298786653185035,
+            "median": 0.8086450960566228,
+            "minimum": 0.8056959892146951
+          }
+        },
+        "pneumothorax": {
+          "auprc": {
+            "maximum": 0.5391084431503621,
+            "median": 0.5193390106161216,
+            "minimum": 0.5137042746606629
+          },
+          "auroc": {
+            "maximum": 0.8369593481841032,
+            "median": 0.8274536996908496,
+            "minimum": 0.8056398254890064
+          }
+        }
+      },
+      "target_images": 1000
+    },
+    "2000": {
+      "actual_images": {
+        "maximum": 2000.0,
+        "median": 2000.0,
+        "minimum": 2000.0
+      },
+      "macro_auprc": {
+        "maximum": 0.6008065837392494,
+        "median": 0.6008065837392494,
+        "minimum": 0.6008065837392494
+      },
+      "macro_auroc": {
+        "maximum": 0.8401396208888392,
+        "median": 0.8401396208888392,
+        "minimum": 0.8401396208888392
+      },
+      "patients": {
+        "maximum": 1718.0,
+        "median": 1718.0,
+        "minimum": 1718.0
+      },
+      "per_finding": {
+        "atelectasis": {
+          "auprc": {
+            "maximum": 0.5397808951869815,
+            "median": 0.5397808951869815,
+            "minimum": 0.5397808951869815
+          },
+          "auroc": {
+            "maximum": 0.7962046204620462,
+            "median": 0.7962046204620462,
+            "minimum": 0.7962046204620462
+          }
+        },
+        "cardiomegaly": {
+          "auprc": {
+            "maximum": 0.6795116978994569,
+            "median": 0.6795116978994569,
+            "minimum": 0.6795116978994569
+          },
+          "auroc": {
+            "maximum": 0.9118732154887556,
+            "median": 0.9118732154887556,
+            "minimum": 0.9118732154887556
+          }
+        },
+        "effusion": {
+          "auprc": {
+            "maximum": 0.6557817934142466,
+            "median": 0.6557817934142466,
+            "minimum": 0.6557817934142466
+          },
+          "auroc": {
+            "maximum": 0.8244855472816078,
+            "median": 0.8244855472816078,
+            "minimum": 0.8244855472816078
+          }
+        },
+        "mass": {
+          "auprc": {
+            "maximum": 0.5940696209417855,
+            "median": 0.5940696209417855,
+            "minimum": 0.5940696209417855
+          },
+          "auroc": {
+            "maximum": 0.8320132569374229,
+            "median": 0.8320132569374229,
+            "minimum": 0.8320132569374229
+          }
+        },
+        "pneumothorax": {
+          "auprc": {
+            "maximum": 0.5348889112537769,
+            "median": 0.5348889112537769,
+            "minimum": 0.5348889112537769
+          },
+          "auroc": {
+            "maximum": 0.8361214642743636,
+            "median": 0.8361214642743636,
+            "minimum": 0.8361214642743636
+          }
+        }
+      },
+      "target_images": 2000
+    },
+    "250": {
+      "actual_images": {
+        "maximum": 250.0,
+        "median": 250.0,
+        "minimum": 250.0
+      },
+      "macro_auprc": {
+        "maximum": 0.5581826015700977,
+        "median": 0.5336721097224559,
+        "minimum": 0.498765520121901
+      },
+      "macro_auroc": {
+        "maximum": 0.8103169004180587,
+        "median": 0.8022505908509613,
+        "minimum": 0.7835326375083612
+      },
+      "patients": {
+        "maximum": 220.0,
+        "median": 211.0,
+        "minimum": 206.0
+      },
+      "per_finding": {
+        "atelectasis": {
+          "auprc": {
+            "maximum": 0.5263118942924427,
+            "median": 0.4720793602372614,
+            "minimum": 0.35061089428191833
+          },
+          "auroc": {
+            "maximum": 0.7887015264026404,
+            "median": 0.7543058993399341,
+            "minimum": 0.6892275165016502
+          }
+        },
+        "cardiomegaly": {
+          "auprc": {
+            "maximum": 0.6632641775022414,
+            "median": 0.6241974478370422,
+            "minimum": 0.6044324409979706
+          },
+          "auroc": {
+            "maximum": 0.8970196657149273,
+            "median": 0.8900580667928524,
+            "minimum": 0.8676333771775048
+          }
+        },
+        "effusion": {
+          "auprc": {
+            "maximum": 0.6284368616678044,
+            "median": 0.6190197758267524,
+            "minimum": 0.5723924094810627
+          },
+          "auroc": {
+            "maximum": 0.8192008967891745,
+            "median": 0.811193850588518,
+            "minimum": 0.7950996877251982
+          }
+        },
+        "mass": {
+          "auprc": {
+            "maximum": 0.5451315782747561,
+            "median": 0.4810180078903534,
+            "minimum": 0.4244143119158884
+          },
+          "auroc": {
+            "maximum": 0.8158072126727334,
+            "median": 0.7909223682732278,
+            "minimum": 0.7433996180204472
+          }
+        },
+        "pneumothorax": {
+          "auprc": {
+            "maximum": 0.4913652131990177,
+            "median": 0.4631847181353708,
+            "minimum": 0.3966611213763659
+          },
+          "auroc": {
+            "maximum": 0.7982433330444079,
+            "median": 0.7871197018288982,
+            "minimum": 0.7243361936956458
+          }
+        }
+      },
+      "target_images": 250
+    },
+    "500": {
+      "actual_images": {
+        "maximum": 500.0,
+        "median": 500.0,
+        "minimum": 500.0
+      },
+      "macro_auprc": {
+        "maximum": 0.5780039527874974,
+        "median": 0.5647058253935653,
+        "minimum": 0.5486286784034295
+      },
+      "macro_auroc": {
+        "maximum": 0.8290320339357985,
+        "median": 0.8205192782867388,
+        "minimum": 0.81145449296324
+      },
+      "patients": {
+        "maximum": 435.0,
+        "median": 426.0,
+        "minimum": 418.0
+      },
+      "per_finding": {
+        "atelectasis": {
+          "auprc": {
+            "maximum": 0.519311903428636,
+            "median": 0.5108738608321274,
+            "minimum": 0.4333130558789596
+          },
+          "auroc": {
+            "maximum": 0.7896039603960396,
+            "median": 0.7777176155115512,
+            "minimum": 0.756703795379538
+          }
+        },
+        "cardiomegaly": {
+          "auprc": {
+            "maximum": 0.678122686404664,
+            "median": 0.6723232953116205,
+            "minimum": 0.6354689727806117
+          },
+          "auroc": {
+            "maximum": 0.9133810272368548,
+            "median": 0.9028263450001603,
+            "minimum": 0.8992974238875877
+          }
+        },
+        "effusion": {
+          "auprc": {
+            "maximum": 0.6396437338493528,
+            "median": 0.6244099218193896,
+            "minimum": 0.6159549753907533
+          },
+          "auroc": {
+            "maximum": 0.8188405797101449,
+            "median": 0.8154175674593642,
+            "minimum": 0.7992233165185363
+          }
+        },
+        "mass": {
+          "auprc": {
+            "maximum": 0.5755575345474606,
+            "median": 0.5299754794382123,
+            "minimum": 0.5138068651681793
+          },
+          "auroc": {
+            "maximum": 0.8211156049882036,
+            "median": 0.8073250196607122,
+            "minimum": 0.7826367823840018
+          }
+        },
+        "pneumothorax": {
+          "auprc": {
+            "maximum": 0.539533584823128,
+            "median": 0.4994544264690828,
+            "minimum": 0.4803261842813214
+          },
+          "auroc": {
+            "maximum": 0.8238132385657738,
+            "median": 0.7974054491346682,
+            "minimum": 0.789257750426165
+          }
+        }
+      },
+      "target_images": 500
+    }
+  },
+  "train_examples": 2000,
+  "train_patients": 1718,
+  "validation_examples": 500,
+  "validation_patients": 391
+}

@@ -1,0 +1,119 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: a7-workspace-verify
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: a7-workspace-verify
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: a7-workspace-verify
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: verify
+          image: alpine:3.21
+          command:
+            - /bin/sh
+            - -eu
+            - -c
+          args:
+            - |
+              archive_dir="/workspace/datasets/nih-chestxray14/archives"
+              extracted_dir="/workspace/datasets/nih-chestxray14/extracted"
+              metadata_dir="/workspace/datasets/nih-chestxray14/metadata-mirror"
+
+              archive_count="$(
+                find "${archive_dir}" -maxdepth 1 -type f -name 'images_*.tar.gz' |
+                  wc -l |
+                  tr -d ' '
+              )"
+              checksum_count="$(
+                find "${archive_dir}" -maxdepth 1 -type f -name '*.sha256' |
+                  wc -l |
+                  tr -d ' '
+              )"
+              extracted_group_count="$(
+                find "${extracted_dir}" -mindepth 1 -maxdepth 1 -type d -name 'images_*' |
+                  wc -l |
+                  tr -d ' '
+              )"
+              image_count="$(
+                find "${extracted_dir}" -type f -name '*.png' |
+                  wc -l |
+                  tr -d ' '
+              )"
+
+              test "${archive_count}" -eq 12
+              test "${checksum_count}" -eq 12
+              test "${extracted_group_count}" -eq 12
+              test "${image_count}" -eq 112120
+              test -s "${metadata_dir}/Data_Entry_2017.csv"
+              test -s "${metadata_dir}/train_val_list.txt"
+              test -s "${metadata_dir}/test_list.txt"
+              test -f /workspace/models/Qwen/Qwen3-VL-8B-Instruct/DOWNLOAD_COMPLETE
+              test -f /workspace/models/HuggingFaceTB/SmolVLM2-2.2B-Instruct/DOWNLOAD_COMPLETE
+              test -f /workspace/models/google/medgemma-27b-it/DOWNLOAD_COMPLETE
+              test -f /workspace/models/google/medsiglip-448/DOWNLOAD_COMPLETE
+
+              for checksum in "${archive_dir}"/*.sha256; do
+                sha256sum -c "${checksum}"
+              done
+
+              train_val_count="$(
+                awk 'END {print NR}' "${metadata_dir}/train_val_list.txt"
+              )"
+              test_count="$(
+                awk 'END {print NR}' "${metadata_dir}/test_list.txt"
+              )"
+              metadata_rows="$(
+                awk 'NR > 1 {rows++} END {print rows + 0}' \
+                  "${metadata_dir}/Data_Entry_2017.csv"
+              )"
+
+              {
+                date -u +"verified_at=%Y-%m-%dT%H:%M:%SZ"
+                printf 'archives=%s\n' "${archive_count}"
+                printf 'archive_checksums=%s\n' "${checksum_count}"
+                printf 'extracted_groups=%s\n' "${extracted_group_count}"
+                printf 'png_images=%s\n' "${image_count}"
+                printf 'metadata_rows=%s\n' "${metadata_rows}"
+                printf 'train_val_entries=%s\n' "${train_val_count}"
+                printf 'test_entries=%s\n' "${test_count}"
+                printf 'qwen_revision='
+                cat /workspace/models/Qwen/Qwen3-VL-8B-Instruct/REVISION
+                printf 'smolvlm_revision='
+                cat /workspace/models/HuggingFaceTB/SmolVLM2-2.2B-Instruct/REVISION
+                printf 'medgemma_revision='
+                cat /workspace/models/google/medgemma-27b-it/REVISION
+                printf 'medsiglip_revision='
+                cat /workspace/models/google/medsiglip-448/REVISION
+                du -sh /workspace
+                du -sh "${archive_dir}"
+                du -sh "${extracted_dir}"
+                du -sh /workspace/models/Qwen/Qwen3-VL-8B-Instruct
+                du -sh /workspace/models/HuggingFaceTB/SmolVLM2-2.2B-Instruct
+                du -sh /workspace/models/google/medgemma-27b-it
+                du -sh /workspace/models/google/medsiglip-448
+              } | tee /workspace/VERIFICATION.txt
+          resources:
+            requests:
+              cpu: 500m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

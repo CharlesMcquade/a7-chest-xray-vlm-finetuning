@@ -1,0 +1,11 @@
+variant,finding,mean_absolute_score_difference,binary_disagreement_rate
+clinical,atelectasis,0.08898609664663673,0.11
+clinical,cardiomegaly,0.4036497866806458,0.136
+clinical,effusion,0.054843207444057046,0.028
+clinical,mass,0.20817986090967316,0.078
+clinical,pneumothorax,0.0268089925557033,0.022
+direct,atelectasis,0.03981878885626793,0.182
+direct,cardiomegaly,0.10256122880551266,0.082
+direct,effusion,0.12189874262894591,0.122
+direct,mass,0.33401418063702293,0.45
+direct,pneumothorax,0.14455875799832937,0.092

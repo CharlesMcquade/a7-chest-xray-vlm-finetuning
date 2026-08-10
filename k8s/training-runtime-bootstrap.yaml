@@ -1,0 +1,82 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: a7-training-runtime-bootstrap-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: a7-training-runtime-bootstrap
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: a7-training-runtime-bootstrap
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: bootstrap
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              runtime=/workspace/runtime/a7-train-v1
+              rm -rf "${runtime}.partial"
+              python -m venv --system-site-packages "${runtime}.partial"
+              "${runtime}.partial/bin/python" -m pip install \
+                --disable-pip-version-check \
+                --no-cache-dir \
+                -r /opt/a7/requirements-train.txt
+              "${runtime}.partial/bin/python" - <<'PY'
+              import bitsandbytes
+              import datasets
+              import peft
+              import torch
+              import transformers
+              import trl
+              from transformers import AutoModelForImageTextToText
+              print(
+                  {
+                      "torch": torch.__version__,
+                      "transformers": transformers.__version__,
+                      "peft": peft.__version__,
+                      "trl": trl.__version__,
+                      "datasets": datasets.__version__,
+                      "bitsandbytes": bitsandbytes.__version__,
+                      "image_text_auto_class": AutoModelForImageTextToText.__name__,
+                  }
+              )
+              PY
+              rm -rf "${runtime}"
+              mv "${runtime}.partial" "${runtime}"
+              "${runtime}/bin/python" -m pip freeze > "${runtime}/pip-freeze.txt"
+              date -u +"%Y-%m-%dT%H:%M:%SZ" > "${runtime}/READY"
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+            limits:
+              cpu: "8"
+              memory: 32Gi
+          volumeMounts:
+            - name: requirements
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: requirements
+          configMap:
+            name: a7-training-requirements
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

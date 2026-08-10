@@ -1,0 +1,75 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-collator-smoke-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-collator-smoke-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1200
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-collator-smoke-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: smoke
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              test -f /workspace/runtime/a7-train-v1/READY
+              exec /workspace/runtime/a7-train-v1/bin/python \
+                /opt/a7/train_qwen_qlora.py \
+                --model-path /workspace/models/Qwen/Qwen3-VL-8B-Instruct \
+                --train-manifest /workspace/datasets/nih-chestxray14/prepared/v2/train_balanced_2000.jsonl \
+                --validation-manifest /workspace/datasets/nih-chestxray14/prepared/v2/smoke_50.jsonl \
+                --output-dir /workspace/runs/qwen-collator-smoke-v1 \
+                --adaptation-scope language \
+                --max-train-examples 2 \
+                --max-validation-examples 2 \
+                --learning-rate 0.00005 \
+                --collator-smoke-only \
+                --seed 380
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_DATASETS_OFFLINE
+              value: "1"
+            - name: TOKENIZERS_PARALLELISM
+              value: "false"
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+          resources:
+            requests:
+              cpu: "4"
+              memory: 16Gi
+            limits:
+              cpu: "8"
+              memory: 32Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-qwen-training-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

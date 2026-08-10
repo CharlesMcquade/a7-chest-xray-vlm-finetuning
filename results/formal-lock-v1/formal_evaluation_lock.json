@@ -1,0 +1,703 @@
+{
+  "control_deltas": {
+    "blank": {
+      "macro_auprc": 0.29644054741435627,
+      "macro_auroc": 0.271795469559716
+    },
+    "shuffled": {
+      "macro_auprc": 0.3032106289681941,
+      "macro_auroc": 0.28930107289427637
+    }
+  },
+  "dataset": "NIH ChestX-ray14",
+  "decision": "PASS",
+  "formal_test_authorized": true,
+  "gates": {
+    "checks": {
+      "all_runs_match_validation_manifest": true,
+      "calibration_set_disjoint_from_smoke": true,
+      "prompt_disagreement_within_guardrail": true,
+      "real_beats_blank_auprc": true,
+      "real_beats_shuffled_auprc": true,
+      "yes_no_pair_mass": true
+    },
+    "maximum_prompt_disagreement": 0.25,
+    "minimum_control_delta": 0.01,
+    "minimum_pair_mass": 0.9
+  },
+  "generated_at": "2026-07-30T22:55:42.866950+00:00",
+  "input_hashes": {
+    "adapted-blank-standard": {
+      "predictions_sha256": "a57d7394e5e19443e26140a76d9314a34834268fd7e78ccc67154d9e3c4ee4cf",
+      "results_sha256": "a963c8db72d87c61f648938a96f107beba91c14c8af135ca6df6a43b87075666"
+    },
+    "adapted-real-clinical": {
+      "predictions_sha256": "2640a89872d2cb80466bb6fd282357df660805d9e17a1c59c0ccfd105c616554",
+      "results_sha256": "178a826d282fa4cee73f22179eca502ee481089165bd0b6573ce1aade6543f6f"
+    },
+    "adapted-real-direct": {
+      "predictions_sha256": "62ff659b2069fd113943c2ea65d37d35462ab3315029de294c54487968b95a7d",
+      "results_sha256": "f500289fd91842258702e5151be063661987cddff24d5070fce102eb70135333"
+    },
+    "adapted-real-standard": {
+      "predictions_sha256": "a8c6a257e97cf2836a73ba1bc208dc5574e126542d4963e45bd1bdd27d6d6d0a",
+      "results_sha256": "e72e17e4a1254139b5580123f9dee813db92bbd2e09b8250557c77f5f4f54012"
+    },
+    "adapted-shuffled-standard": {
+      "predictions_sha256": "906367376aba070dc91a8932d0d202cb6b7bcf3886952398efa242d1696ed8b3",
+      "results_sha256": "d84016ba947a0787b9e0155ac54fa0ef481a31fb9f457461f8266c1af4e4af14"
+    },
+    "medgemma-zero-shot-real-standard": {
+      "predictions_sha256": "c402c768023bd2d7fd8f12672e8ea1c069f5ba06bd9477292629c726ff344aab",
+      "results_sha256": "a4f31e572576ba08ff866115be8cb29d16636bfb0c8244286d39670d0d1e6cfe"
+    },
+    "qwen-zero-shot-real-standard": {
+      "predictions_sha256": "5993466627f4c8c91b0ffbf0d3b3292ff33b7f428f91347e67c2d8108793e2e1",
+      "results_sha256": "ef604d21da9baf30062095a639398a7dc0fb7f7390d15471ccdec58b55ebe696"
+    }
+  },
+  "manifests": {
+    "smoke": "/workspace/datasets/nih-chestxray14/prepared/v2/smoke_50.jsonl",
+    "smoke_sha256": "a5f581f4f3abd09e7f1ab4e9174788b9fea6cd0ec64f320cfe6b8a87ae30af5f",
+    "validation": "/workspace/datasets/nih-chestxray14/prepared/v2/validation_balanced_500.jsonl",
+    "validation_sha256": "bb64f632b55754dc616c5f9827bf8733d60c5fad40d9284f224bc4474f1c1b33"
+  },
+  "official_test_split_used": false,
+  "prompt_robustness": {
+    "mean_binary_disagreement_rate": 0.1302,
+    "per_finding": [
+      {
+        "binary_disagreement_rate": 0.11,
+        "finding": "atelectasis",
+        "mean_absolute_score_difference": 0.08898609664663673,
+        "variant": "clinical"
+      },
+      {
+        "binary_disagreement_rate": 0.136,
+        "finding": "cardiomegaly",
+        "mean_absolute_score_difference": 0.4036497866806458,
+        "variant": "clinical"
+      },
+      {
+        "binary_disagreement_rate": 0.028,
+        "finding": "effusion",
+        "mean_absolute_score_difference": 0.054843207444057046,
+        "variant": "clinical"
+      },
+      {
+        "binary_disagreement_rate": 0.078,
+        "finding": "mass",
+        "mean_absolute_score_difference": 0.20817986090967316,
+        "variant": "clinical"
+      },
+      {
+        "binary_disagreement_rate": 0.022,
+        "finding": "pneumothorax",
+        "mean_absolute_score_difference": 0.0268089925557033,
+        "variant": "clinical"
+      },
+      {
+        "binary_disagreement_rate": 0.182,
+        "finding": "atelectasis",
+        "mean_absolute_score_difference": 0.03981878885626793,
+        "variant": "direct"
+      },
+      {
+        "binary_disagreement_rate": 0.082,
+        "finding": "cardiomegaly",
+        "mean_absolute_score_difference": 0.10256122880551266,
+        "variant": "direct"
+      },
+      {
+        "binary_disagreement_rate": 0.122,
+        "finding": "effusion",
+        "mean_absolute_score_difference": 0.12189874262894591,
+        "variant": "direct"
+      },
+      {
+        "binary_disagreement_rate": 0.45,
+        "finding": "mass",
+        "mean_absolute_score_difference": 0.33401418063702293,
+        "variant": "direct"
+      },
+      {
+        "binary_disagreement_rate": 0.092,
+        "finding": "pneumothorax",
+        "mean_absolute_score_difference": 0.14455875799832937,
+        "variant": "direct"
+      }
+    ]
+  },
+  "scoring_contract": {
+    "findings": [
+      "atelectasis",
+      "cardiomegaly",
+      "effusion",
+      "mass",
+      "pneumothorax"
+    ],
+    "method": "normalized next-token probability over exact YES and NO tokens",
+    "prompt": "Is {finding} present in this chest X-ray? Answer only YES or NO.",
+    "prompt_variant": "standard",
+    "threshold_rule": "maximize validation F1; ties prefer sensitivity, then specificity, then the higher threshold",
+    "thresholds": {
+      "atelectasis": 0.9924227595329285,
+      "cardiomegaly": 0.9986749291419983,
+      "effusion": 0.9324532747268677,
+      "mass": 0.9669140577316284,
+      "pneumothorax": 0.8807970285415649
+    }
+  },
+  "selected_model": {
+    "adapter_path": "/workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-100",
+    "checkpoint_step": 100,
+    "model": "google/medgemma-27b-it",
+    "model_revision": "2d3e00ea38b50018bf5dd3aa1009457cd2d5a48f",
+    "quantization": "4-bit NF4 for evaluation"
+  },
+  "validation_calibration": {
+    "atelectasis": {
+      "auprc": 0.31146680871272486,
+      "auroc": 0.6953769595709571,
+      "f1": 0.41040462427745666,
+      "false_negative": 25,
+      "false_positive": 179,
+      "precision": 0.284,
+      "sensitivity": 0.7395833333333334,
+      "specificity": 0.556930693069307,
+      "threshold": 0.9924227595329285,
+      "true_negative": 225,
+      "true_positive": 71
+    },
+    "cardiomegaly": {
+      "auprc": 0.5538686023149656,
+      "auroc": 0.8509351640948317,
+      "f1": 0.5205479452054794,
+      "false_negative": 35,
+      "false_positive": 35,
+      "precision": 0.5205479452054794,
+      "sensitivity": 0.5205479452054794,
+      "specificity": 0.9180327868852459,
+      "threshold": 0.9986749291419983,
+      "true_negative": 392,
+      "true_positive": 38
+    },
+    "effusion": {
+      "auprc": 0.6490060016514203,
+      "auroc": 0.8153475058051084,
+      "f1": 0.6510067114093959,
+      "false_negative": 41,
+      "false_positive": 63,
+      "precision": 0.60625,
+      "sensitivity": 0.7028985507246377,
+      "specificity": 0.8259668508287292,
+      "threshold": 0.9324532747268677,
+      "true_negative": 299,
+      "true_positive": 97
+    },
+    "mass": {
+      "auprc": 0.4402530826038334,
+      "auroc": 0.7299460734748905,
+      "f1": 0.4752475247524752,
+      "false_negative": 38,
+      "false_positive": 68,
+      "precision": 0.41379310344827586,
+      "sensitivity": 0.5581395348837209,
+      "specificity": 0.8357487922705314,
+      "threshold": 0.9669140577316284,
+      "true_negative": 346,
+      "true_positive": 48
+    },
+    "pneumothorax": {
+      "auprc": 0.47960824178883715,
+      "auroc": 0.7673716448527925,
+      "f1": 0.5301204819277109,
+      "false_negative": 39,
+      "false_positive": 39,
+      "precision": 0.5301204819277109,
+      "sensitivity": 0.5301204819277109,
+      "specificity": 0.9064748201438849,
+      "threshold": 0.8807970285415649,
+      "true_negative": 378,
+      "true_positive": 44
+    }
+  },
+  "validation_model_and_control_results": {
+    "adapted-blank-standard": {
+      "exact_set_match_at_0_5": 0.082,
+      "examples": 500,
+      "macro_auprc": 0.1904,
+      "macro_auroc": 0.5,
+      "macro_f1_at_0_5": 0.05095986038394416,
+      "mean_brier": 0.3151149943160392,
+      "mean_ece_10_bin": 0.3067548881918192,
+      "mean_latency_seconds_per_image": 1.0173379575539292,
+      "mean_yes_no_pair_mass": 0.9981782793998718,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.192,
+          "auroc": 0.5,
+          "brier": 0.16656381493635505,
+          "ece_10_bin": 0.10690095853805542,
+          "f1_at_0_5": 0.0,
+          "mean_score_negative": 0.08509904146194458,
+          "mean_score_positive": 0.08509904146194458,
+          "positives": 96,
+          "prevalence": 0.192
+        },
+        "cardiomegaly": {
+          "auprc": 0.146,
+          "auroc": 0.5,
+          "brier": 0.7985838901814074,
+          "ece_10_bin": 0.8209140577316284,
+          "f1_at_0_5": 0.2547993019197208,
+          "mean_score_negative": 0.9669140577316284,
+          "mean_score_positive": 0.9669140577316284,
+          "positives": 73,
+          "prevalence": 0.146
+        },
+        "effusion": {
+          "auprc": 0.276,
+          "auroc": 0.5,
+          "brier": 0.27376984979671437,
+          "ece_10_bin": 0.2719298619069159,
+          "f1_at_0_5": 0.0,
+          "mean_score_negative": 0.004070138093084097,
+          "mean_score_positive": 0.004070138093084097,
+          "positives": 138,
+          "prevalence": 0.276
+        },
+        "mass": {
+          "auprc": 0.172,
+          "auroc": 0.5,
+          "brier": 0.1710443262933032,
+          "ece_10_bin": 0.16919907296821474,
+          "f1_at_0_5": 0.0,
+          "mean_score_negative": 0.0028009270317852497,
+          "mean_score_positive": 0.0028009270317852497,
+          "positives": 86,
+          "prevalence": 0.172
+        },
+        "pneumothorax": {
+          "auprc": 0.166,
+          "auroc": 0.5,
+          "brier": 0.16561309037241595,
+          "ece_10_bin": 0.16483048981428147,
+          "f1_at_0_5": 0.0,
+          "mean_score_negative": 0.0011695101857185364,
+          "mean_score_positive": 0.0011695101857185364,
+          "positives": 83,
+          "prevalence": 0.166
+        }
+      }
+    },
+    "adapted-real-clinical": {
+      "exact_set_match_at_0_5": 0.158,
+      "examples": 500,
+      "macro_auprc": 0.48583712920924443,
+      "macro_auroc": 0.7730708264075842,
+      "macro_f1_at_0_5": 0.4946939338078571,
+      "mean_brier": 0.2704378040012292,
+      "mean_ece_10_bin": 0.2751103530777269,
+      "mean_latency_seconds_per_image": 1.0216470056079487,
+      "mean_yes_no_pair_mass": 0.9970715901136399,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.3052970617475654,
+          "auroc": 0.678488551980198,
+          "brier": 0.6331837287396648,
+          "ece_10_bin": 0.6617650695331395,
+          "f1_at_0_5": 0.35428571428571426,
+          "mean_score_negative": 0.8287882805838812,
+          "mean_score_positive": 0.9588757230279347,
+          "positives": 96,
+          "prevalence": 0.192
+        },
+        "cardiomegaly": {
+          "auprc": 0.5711233945909981,
+          "auroc": 0.855522761541176,
+          "brier": 0.13606622501947546,
+          "ece_10_bin": 0.13602793769777055,
+          "f1_at_0_5": 0.5060240963855421,
+          "mean_score_negative": 0.11822806757223733,
+          "mean_score_positive": 0.5693330181047339,
+          "positives": 73,
+          "prevalence": 0.146
+        },
+        "effusion": {
+          "auprc": 0.631619122813248,
+          "auroc": 0.8149971975338298,
+          "brier": 0.20345551437593737,
+          "ece_10_bin": 0.19820723448184435,
+          "f1_at_0_5": 0.6445182724252492,
+          "mean_score_negative": 0.1893375093260544,
+          "mean_score_positive": 0.70336038387103,
+          "positives": 138,
+          "prevalence": 0.276
+        },
+        "mass": {
+          "auprc": 0.43551804718006476,
+          "auroc": 0.7459835973486125,
+          "brier": 0.21792685130004036,
+          "ece_10_bin": 0.21889326785554294,
+          "f1_at_0_5": 0.4608695652173913,
+          "mean_score_negative": 0.22843687700075777,
+          "mean_score_positive": 0.609882895966388,
+          "positives": 86,
+          "prevalence": 0.172
+        },
+        "pneumothorax": {
+          "auprc": 0.4856280197143459,
+          "auroc": 0.7703620236341048,
+          "brier": 0.16155670057102806,
+          "ece_10_bin": 0.16065825582033721,
+          "f1_at_0_5": 0.5077720207253886,
+          "mean_score_negative": 0.14168602712024578,
+          "mean_score_positive": 0.595703441772227,
+          "positives": 83,
+          "prevalence": 0.166
+        }
+      }
+    },
+    "adapted-real-direct": {
+      "exact_set_match_at_0_5": 0.056,
+      "examples": 500,
+      "macro_auprc": 0.45644302917134105,
+      "macro_auroc": 0.7557441033982528,
+      "macro_f1_at_0_5": 0.4177584080135156,
+      "mean_brier": 0.4444236968483304,
+      "mean_ece_10_bin": 0.4582894847081392,
+      "mean_latency_seconds_per_image": 1.0509786420641103,
+      "mean_yes_no_pair_mass": 0.1959778588987887,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.309523939345511,
+          "auroc": 0.6674530734323432,
+          "brier": 0.6898731367226109,
+          "ece_10_bin": 0.718244248703122,
+          "f1_at_0_5": 0.3375224416517056,
+          "mean_score_negative": 0.8944782950537334,
+          "mean_score_positive": 0.9765926369776329,
+          "positives": 96,
+          "prevalence": 0.192
+        },
+        "cardiomegaly": {
+          "auprc": 0.46429619643431574,
+          "auroc": 0.8015783901703506,
+          "brier": 0.3581193425767184,
+          "ece_10_bin": 0.3773183357305242,
+          "f1_at_0_5": 0.37423312883435583,
+          "mean_score_negative": 0.45109947361124286,
+          "mean_score_positive": 0.8434818981610851,
+          "positives": 73,
+          "prevalence": 0.146
+        },
+        "effusion": {
+          "auprc": 0.6226885660130649,
+          "auroc": 0.8163684041956922,
+          "brier": 0.28780494694425196,
+          "ece_10_bin": 0.288376968073193,
+          "f1_at_0_5": 0.5927835051546392,
+          "mean_score_negative": 0.3730730581890344,
+          "mean_score_positive": 0.8400796615675538,
+          "positives": 138,
+          "prevalence": 0.276
+        },
+        "mass": {
+          "auprc": 0.4066533817142288,
+          "auroc": 0.7287804741040333,
+          "brier": 0.6507564794625562,
+          "ece_10_bin": 0.668328931205906,
+          "f1_at_0_5": 0.31225296442687744,
+          "mean_score_negative": 0.8172967376464141,
+          "mean_score_positive": 0.9224706726841801,
+          "positives": 86,
+          "prevalence": 0.172
+        },
+        "pneumothorax": {
+          "auprc": 0.4790530623495847,
+          "auroc": 0.7645401750888445,
+          "brier": 0.23556457853551463,
+          "ece_10_bin": 0.23917893982795066,
+          "f1_at_0_5": 0.472,
+          "mean_score_negative": 0.28089788739599636,
+          "mean_score_positive": 0.6934603054766509,
+          "positives": 83,
+          "prevalence": 0.166
+        }
+      }
+    },
+    "adapted-real-standard": {
+      "exact_set_match_at_0_5": 0.052,
+      "examples": 500,
+      "macro_auprc": 0.4868405474143563,
+      "macro_auroc": 0.771795469559716,
+      "macro_f1_at_0_5": 0.4442306861199573,
+      "mean_brier": 0.3743112281423057,
+      "mean_ece_10_bin": 0.38951648658196425,
+      "mean_latency_seconds_per_image": 1.0154969552599942,
+      "mean_yes_no_pair_mass": 0.9992687550783157,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.31146680871272486,
+          "auroc": 0.6953769595709571,
+          "brier": 0.7198380149633392,
+          "ece_10_bin": 0.7475880792886018,
+          "f1_at_0_5": 0.3275862068965517,
+          "mean_score_negative": 0.9291185472013042,
+          "mean_score_positive": 0.9836473601559798,
+          "positives": 96,
+          "prevalence": 0.192
+        },
+        "cardiomegaly": {
+          "auprc": 0.5538686023149656,
+          "auroc": 0.8509351640948317,
+          "brier": 0.41825111602850884,
+          "ece_10_bin": 0.44173917703062765,
+          "f1_at_0_5": 0.3675675675675676,
+          "mean_score_negative": 0.5288774176563171,
+          "mean_score_positive": 0.9320401530968,
+          "positives": 73,
+          "prevalence": 0.146
+        },
+        "effusion": {
+          "auprc": 0.6490060016514203,
+          "auroc": 0.8153475058051084,
+          "brier": 0.2179055077939323,
+          "ece_10_bin": 0.21793175053616143,
+          "f1_at_0_5": 0.6265060240963856,
+          "mean_score_negative": 0.24072862733706413,
+          "mean_score_positive": 0.7487244740921702,
+          "positives": 138,
+          "prevalence": 0.276
+        },
+        "mass": {
+          "auprc": 0.4402530826038334,
+          "auroc": 0.7299460734748905,
+          "brier": 0.35317429285107926,
+          "ece_10_bin": 0.37814512503152947,
+          "f1_at_0_5": 0.37317784256559766,
+          "mean_score_negative": 0.4521273307825364,
+          "mean_score_positive": 0.7386007429209543,
+          "positives": 86,
+          "prevalence": 0.172
+        },
+        "pneumothorax": {
+          "auprc": 0.47960824178883715,
+          "auroc": 0.7673716448527925,
+          "brier": 0.16238720907466905,
+          "ece_10_bin": 0.16217830102290098,
+          "f1_at_0_5": 0.5263157894736842,
+          "mean_score_negative": 0.132503951208391,
+          "mean_score_positive": 0.568169852356973,
+          "positives": 83,
+          "prevalence": 0.166
+        }
+      }
+    },
+    "adapted-shuffled-standard": {
+      "exact_set_match_at_0_5": 0.022,
+      "examples": 500,
+      "macro_auprc": 0.18362991844616217,
+      "macro_auroc": 0.48249439666543964,
+      "macro_f1_at_0_5": 0.24945999173259711,
+      "mean_brier": 0.4871685815917614,
+      "mean_ece_10_bin": 0.496662448320668,
+      "mean_latency_seconds_per_image": 1.0163286749600593,
+      "mean_yes_no_pair_mass": 0.9992687550783157,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.20992900490237398,
+          "auroc": 0.5304378094059405,
+          "brier": 0.7387994546622738,
+          "ece_10_bin": 0.7567068518847228,
+          "f1_at_0_5": 0.31724137931034485,
+          "mean_score_negative": 0.9408521113714369,
+          "mean_score_positive": 0.9342686109400044,
+          "positives": 96,
+          "prevalence": 0.192
+        },
+        "cardiomegaly": {
+          "auprc": 0.12926688518317764,
+          "auroc": 0.45821436591703824,
+          "brier": 0.5231973064327489,
+          "ece_10_bin": 0.5323502131280257,
+          "f1_at_0_5": 0.22702702702702704,
+          "mean_score_negative": 0.5903213230452165,
+          "mean_score_positive": 0.5726353914384437,
+          "positives": 73,
+          "prevalence": 0.146
+        },
+        "effusion": {
+          "auprc": 0.2425245837557784,
+          "auroc": 0.445902394106814,
+          "brier": 0.4568039201944542,
+          "ece_10_bin": 0.4539317505361614,
+          "f1_at_0_5": 0.2710843373493976,
+          "mean_score_negative": 0.4057137187738886,
+          "mean_score_positive": 0.31593749510571745,
+          "positives": 138,
+          "prevalence": 0.276
+        },
+        "mass": {
+          "auprc": 0.18148342695330516,
+          "auroc": 0.5264857881136951,
+          "brier": 0.42290216347594095,
+          "ece_10_bin": 0.4381451250315294,
+          "f1_at_0_5": 0.27405247813411077,
+          "mean_score_negative": 0.4942335328506896,
+          "mean_score_positive": 0.5359034445928681,
+          "positives": 86,
+          "prevalence": 0.172
+        },
+        "pneumothorax": {
+          "auprc": 0.15494569143617568,
+          "auroc": 0.4514316257837103,
+          "brier": 0.2941400631933893,
+          "ece_10_bin": 0.302178301022901,
+          "f1_at_0_5": 0.15789473684210525,
+          "mean_score_negative": 0.21149247286230005,
+          "mean_score_positive": 0.17132390621624935,
+          "positives": 83,
+          "prevalence": 0.166
+        }
+      }
+    },
+    "medgemma-zero-shot-real-standard": {
+      "exact_set_match_at_0_5": 0.05,
+      "examples": 500,
+      "macro_auprc": 0.46615054877723555,
+      "macro_auroc": 0.7610400439360412,
+      "macro_f1_at_0_5": 0.4478835453866871,
+      "mean_brier": 0.3702798350582361,
+      "mean_ece_10_bin": 0.3802518574939397,
+      "mean_latency_seconds_per_image": 0.7649267900858758,
+      "mean_yes_no_pair_mass": 0.9997720084190369,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.3019603776823658,
+          "auroc": 0.6808735561056105,
+          "brier": 0.7490325326261069,
+          "ece_10_bin": 0.7668290273323656,
+          "f1_at_0_5": 0.3293310463121784,
+          "mean_score_negative": 0.9514655863755558,
+          "mean_score_positive": 0.9898168413589398,
+          "positives": 96,
+          "prevalence": 0.192
+        },
+        "cardiomegaly": {
+          "auprc": 0.4954181819198978,
+          "auroc": 0.8349106541336498,
+          "brier": 0.44291895644466783,
+          "ece_10_bin": 0.45819466109320633,
+          "f1_at_0_5": 0.35543766578249336,
+          "mean_score_negative": 0.5463616677068283,
+          "mean_score_positive": 0.9235151039359912,
+          "positives": 73,
+          "prevalence": 0.146
+        },
+        "effusion": {
+          "auprc": 0.6395786460392677,
+          "auroc": 0.8152374089198495,
+          "brier": 0.22407346122513588,
+          "ece_10_bin": 0.2257939132620741,
+          "f1_at_0_5": 0.6344410876132931,
+          "mean_score_negative": 0.23546954570667758,
+          "mean_score_positive": 0.7526604134930929,
+          "positives": 138,
+          "prevalence": 0.276
+        },
+        "mass": {
+          "auprc": 0.4211388483152285,
+          "auroc": 0.7212532299741603,
+          "brier": 0.2840583241685888,
+          "ece_10_bin": 0.29719380046018345,
+          "f1_at_0_5": 0.41403508771929826,
+          "mean_score_negative": 0.3276282750916637,
+          "mean_score_positive": 0.6636330127343976,
+          "positives": 86,
+          "prevalence": 0.172
+        },
+        "pneumothorax": {
+          "auprc": 0.47265668992941806,
+          "auroc": 0.752925370546936,
+          "brier": 0.15131590082668098,
+          "ece_10_bin": 0.15324788532186903,
+          "f1_at_0_5": 0.5061728395061729,
+          "mean_score_negative": 0.08954773453284662,
+          "mean_score_positive": 0.47997064744200785,
+          "positives": 83,
+          "prevalence": 0.166
+        }
+      }
+    },
+    "qwen-zero-shot-real-standard": {
+      "exact_set_match_at_0_5": 0.192,
+      "examples": 500,
+      "macro_auprc": 0.32805831866989577,
+      "macro_auroc": 0.6714640146442871,
+      "macro_f1_at_0_5": 0.2807267076061105,
+      "mean_brier": 0.26527594549914624,
+      "mean_ece_10_bin": 0.26321057402840703,
+      "mean_latency_seconds_per_image": 0.6320107187399335,
+      "mean_yes_no_pair_mass": 0.9994139469623565,
+      "per_finding": {
+        "atelectasis": {
+          "auprc": 0.25194724934846363,
+          "auroc": 0.6352490717821782,
+          "brier": 0.33425486843057983,
+          "ece_10_bin": 0.3414745513673406,
+          "f1_at_0_5": 0.3837837837837838,
+          "mean_score_negative": 0.47657851103634463,
+          "mean_score_positive": 0.6523867417902997,
+          "positives": 96,
+          "prevalence": 0.192
+        },
+        "cardiomegaly": {
+          "auprc": 0.3337270725666778,
+          "auroc": 0.696288216611594,
+          "brier": 0.4473615091840093,
+          "ece_10_bin": 0.4793845887570756,
+          "f1_at_0_5": 0.3092269326683292,
+          "mean_score_negative": 0.5916176316364196,
+          "mean_score_positive": 0.8228981598600911,
+          "positives": 73,
+          "prevalence": 0.146
+        },
+        "effusion": {
+          "auprc": 0.5271706045668251,
+          "auroc": 0.7446853230843142,
+          "brier": 0.20975704916601534,
+          "ece_10_bin": 0.1769560810740433,
+          "f1_at_0_5": 0.4672131147540984,
+          "mean_score_negative": 0.1398221686717657,
+          "mean_score_positive": 0.39623038667732813,
+          "positives": 138,
+          "prevalence": 0.276
+        },
+        "mass": {
+          "auprc": 0.24479264711923351,
+          "auroc": 0.5915767891248174,
+          "brier": 0.1719435584594226,
+          "ece_10_bin": 0.1604881461033826,
+          "f1_at_0_5": 0.16260162601626016,
+          "mean_score_negative": 0.08015503797318616,
+          "mean_score_positive": 0.13730060920351903,
+          "positives": 86,
+          "prevalence": 0.172
+        },
+        "pneumothorax": {
+          "auprc": 0.282654019748279,
+          "auroc": 0.6895206726185317,
+          "brier": 0.1630627422557042,
+          "ece_10_bin": 0.15774950284019298,
+          "f1_at_0_5": 0.08080808080808081,
+          "mean_score_negative": 0.03232437771619809,
+          "mean_score_positive": 0.07353786211090155,
+          "positives": 83,
+          "prevalence": 0.166
+        }
+      }
+    }
+  }
+}

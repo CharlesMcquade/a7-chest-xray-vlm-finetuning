@@ -1,0 +1,66 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: analyze-formal-errors-three-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: analyze-formal-errors-three-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: analyze-formal-errors-three-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: analyze
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /workspace/runtime/a7-train-v1/bin/python
+            - /opt/a7/analyze_formal_errors_three.py
+          args:
+            - --manifest
+            - /workspace/datasets/nih-chestxray14/prepared/formal-v1/official_test.jsonl
+            - --medgemma-root
+            - /workspace/runs/formal-test-v1/medgemma-adapted
+            - --medgemma-lock
+            - /workspace/runs/formal-lock-v1/formal_evaluation_lock.json
+            - --medsiglip-root
+            - /workspace/runs/medsiglip-embeddings-v1/test
+            - --medsiglip-lock
+            - /workspace/runs/medsiglip-probe-lock-v1/formal_evaluation_lock.json
+            - --qwen-root
+            - /workspace/runs/qwen-binary-formal-test-v1
+            - --qwen-lock
+            - /workspace/runs/qwen-binary-lock-v1/qwen_evaluation_lock.json
+            - --output-dir
+            - /workspace/runs/formal-test-v1/three-model-error-analysis
+            - --num-shards
+            - "8"
+          resources:
+            requests:
+              cpu: "8"
+              memory: 24Gi
+            limits:
+              cpu: "16"
+              memory: 48Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-formal-three-analysis-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

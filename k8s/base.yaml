@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: a7-radiology-vlm
+    app.kubernetes.io/part-of: a7-radiology-vlm
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: a7-radiology-workspace
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: a7-radiology-workspace
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 500Gi
+  storageClassName: replace-with-rwx-storage-class

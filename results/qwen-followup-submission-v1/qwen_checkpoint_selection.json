@@ -1,0 +1,83 @@
+{
+  "comparison": [
+    {
+      "adapter_path": "/workspace/runs/qwen-followup-full-v1/checkpoints/checkpoint-312",
+      "examples": 2005,
+      "macro_auprc": 0.1639386692586628,
+      "macro_auroc": 0.7429430478448695,
+      "macro_f1_at_0_5": 0.0,
+      "mean_brier": 0.0404003074690741,
+      "mean_ece_10_bin": 0.026482556410449696,
+      "mean_yes_no_pair_mass": 0.9996377747076706,
+      "predictions_sha256": "edc4a1eb169c16dfd1fdd0a332d29ad24850f9d7b4f4f2bc306fe56683b8c19a",
+      "results_sha256": "71a10dcbf838f7496fd606ae4110fe70be483481f5b4c9a8fe1566c3c2be34c9",
+      "step": 312
+    },
+    {
+      "adapter_path": "/workspace/runs/qwen-followup-full-v1/checkpoints/checkpoint-468",
+      "examples": 2005,
+      "macro_auprc": 0.16061045505321966,
+      "macro_auroc": 0.7405982995337249,
+      "macro_f1_at_0_5": 0.07090909090909091,
+      "mean_brier": 0.04375031828419183,
+      "mean_ece_10_bin": 0.04905665576713453,
+      "mean_yes_no_pair_mass": 0.9996373974117555,
+      "predictions_sha256": "c2889dfb96cad9b66c5dbe6abe5e34f27c69ca1882dd4999941e180a80a291c0",
+      "results_sha256": "8d01481dd29eef674eea841f4e4caf1f02f814ac174db5e50344b28580323462",
+      "step": 468
+    },
+    {
+      "adapter_path": "/workspace/runs/qwen-followup-full-v1/checkpoints/checkpoint-624",
+      "examples": 2005,
+      "macro_auprc": 0.16221857540739829,
+      "macro_auroc": 0.7527552174116569,
+      "macro_f1_at_0_5": 0.0894259608007254,
+      "mean_brier": 0.04219152944783869,
+      "mean_ece_10_bin": 0.026941963307666326,
+      "mean_yes_no_pair_mass": 0.9997471876215757,
+      "predictions_sha256": "51c657697f339a26efd0a973271f17b120a031bb358ae31aaf6ab73410f535e7",
+      "results_sha256": "cebe8a0b4fa125bd0bff304768b0e25bf18a7b0323217f52bb26cdd2dd3005e5",
+      "step": 624
+    },
+    {
+      "adapter_path": "/workspace/runs/qwen-followup-full-v1/checkpoints/checkpoint-780",
+      "examples": 2005,
+      "macro_auprc": 0.17001724504426446,
+      "macro_auroc": 0.7535952620658525,
+      "macro_f1_at_0_5": 0.079177897574124,
+      "mean_brier": 0.041328479439556566,
+      "mean_ece_10_bin": 0.027011653054087537,
+      "mean_yes_no_pair_mass": 0.9997396594746749,
+      "predictions_sha256": "14c58f600e87bd824921e5571ccac238b95860adb9a1598acab6514c38b3c0c4",
+      "results_sha256": "1240ee8c2d2856a1954548bf8586b5bfc4606340d35bb250cf91a60f45ebf819",
+      "step": 780
+    }
+  ],
+  "generated_at": "2026-07-31T06:10:41.736037+00:00",
+  "selected_checkpoint": {
+    "adapter_path": "/workspace/runs/qwen-followup-full-v1/checkpoints/checkpoint-780",
+    "examples": 2005,
+    "macro_auprc": 0.17001724504426446,
+    "macro_auroc": 0.7535952620658525,
+    "macro_f1_at_0_5": 0.079177897574124,
+    "mean_brier": 0.041328479439556566,
+    "mean_ece_10_bin": 0.027011653054087537,
+    "mean_yes_no_pair_mass": 0.9997396594746749,
+    "predictions_sha256": "14c58f600e87bd824921e5571ccac238b95860adb9a1598acab6514c38b3c0c4",
+    "results_sha256": "1240ee8c2d2856a1954548bf8586b5bfc4606340d35bb250cf91a60f45ebf819",
+    "step": 780
+  },
+  "selection_rule": {
+    "primary": "maximum validation macro_auprc",
+    "tiebreakers": [
+      "maximum validation macro_auroc",
+      "minimum validation mean_brier",
+      "prefer earlier checkpoint"
+    ]
+  },
+  "training_summary": "/workspace/runs/qwen-followup-full-v1/training_summary.json",
+  "training_summary_sha256": "57f97f39673c2d8cd3cf2e56d5b8b8b175eacc1ddc46ca919ae00a50fca39098",
+  "validation_examples": 2005,
+  "validation_manifest": "/workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/validation_natural.jsonl",
+  "validation_manifest_sha256": "7bbffe9f2d668f41605e6adb693cfcc87bbf49e1166b0d1003067302e891e1c5"
+}

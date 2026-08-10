@@ -1,0 +1,61 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: medgemma-full-checkpoint-select-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: medgemma-full-checkpoint-select-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: medgemma-full-checkpoint-select-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: select
+          image: python:3.12.11-slim@sha256:27f90d79cc85e9b7b2560063ef44fa0e9eaae7a7c3f5a9f74563065c5477cc24
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              test -f /workspace/runs/medgemma-qlora-full-v2/checkpoint-eval/step-100/COMPLETE
+              test -f /workspace/runs/medgemma-qlora-full-v2/checkpoint-eval/step-200/COMPLETE
+              test -f /workspace/runs/medgemma-qlora-full-v2/checkpoint-eval/step-300/COMPLETE
+              test -f /workspace/runs/medgemma-qlora-full-v2/checkpoint-eval/step-400/COMPLETE
+              test -f /workspace/runs/medgemma-qlora-full-v2/checkpoint-eval/step-500/COMPLETE
+              exec python /opt/a7/select_medgemma_checkpoint.py \
+                --run-dir /workspace/runs/medgemma-qlora-full-v2 \
+                --baseline-results /workspace/runs/zero-shot-smoke-v1/medgemma/results.json \
+                --checkpoint-steps 100 200 300 400 500 \
+                --minimum-strict-valid-rate 0.95
+          resources:
+            requests:
+              cpu: "1"
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-full-checkpoint-eval-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

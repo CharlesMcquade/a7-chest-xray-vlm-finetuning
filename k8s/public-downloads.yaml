@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: public-asset-download
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: public-asset-download
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completionMode: Indexed
+  completions: 3
+  parallelism: 3
+  backoffLimitPerIndex: 3
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: public-asset-download
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: download
+          image: python:3.12-slim
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              python -m pip install --no-cache-dir "huggingface_hub[hf_xet]==0.34.4"
+
+              case "${JOB_COMPLETION_INDEX}" in
+                0)
+                  repo="Qwen/Qwen3-VL-8B-Instruct"
+                  repo_type="model"
+                  destination="/workspace/models/Qwen/Qwen3-VL-8B-Instruct"
+                  include_args=()
+                  ;;
+                1)
+                  repo="HuggingFaceTB/SmolVLM2-2.2B-Instruct"
+                  repo_type="model"
+                  destination="/workspace/models/HuggingFaceTB/SmolVLM2-2.2B-Instruct"
+                  include_args=()
+                  ;;
+                2)
+                  repo="yeigen/nih-chest-xray"
+                  repo_type="dataset"
+                  destination="/workspace/datasets/nih-chestxray14/metadata-mirror"
+                  include_args=(--include "*.txt" "*.csv" "*.json" "*.md")
+                  ;;
+                *)
+                  echo "Unexpected completion index: ${JOB_COMPLETION_INDEX}" >&2
+                  exit 2
+                  ;;
+              esac
+
+              mkdir -p "${destination}"
+              revision="$(
+                python -c \
+                  'import sys; from huggingface_hub import HfApi; print(HfApi().repo_info(sys.argv[1], repo_type=sys.argv[2]).sha)' \
+                  "${repo}" "${repo_type}"
+              )"
+              hf download \
+                "${repo}" \
+                --repo-type "${repo_type}" \
+                --revision "${revision}" \
+                --max-workers 4 \
+                --local-dir "${destination}" \
+                "${include_args[@]}"
+              printf '%s\n' "${revision}" > "${destination}/REVISION"
+              date -u +"%Y-%m-%dT%H:%M:%SZ" > "${destination}/DOWNLOAD_COMPLETE"
+              du -sh "${destination}"
+          env:
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+            - name: HF_XET_HIGH_PERFORMANCE
+              value: "0"
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+            limits:
+              cpu: "4"
+              memory: 16Gi
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

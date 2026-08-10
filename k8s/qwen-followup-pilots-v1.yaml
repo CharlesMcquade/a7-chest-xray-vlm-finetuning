@@ -1,0 +1,116 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-followup-pilots-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-followup-pilots-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completions: 4
+  parallelism: 4
+  completionMode: Indexed
+  backoffLimitPerIndex: 0
+  maxFailedIndexes: 0
+  activeDeadlineSeconds: 10800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-followup-pilots-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: h100
+      containers:
+        - name: train
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              names=(language-control language-merger vision4-low vision4-standard)
+              scopes=(language language_merger language_merger_vision4 language_merger_vision4)
+              rates=(0.00005 0.00005 0.00002 0.00005)
+              name="${names[$JOB_COMPLETION_INDEX]}"
+              scope="${scopes[$JOB_COMPLETION_INDEX]}"
+              rate="${rates[$JOB_COMPLETION_INDEX]}"
+              exec /workspace/runtime/a7-train-v1/bin/python \
+                /opt/a7/train_qwen_qlora.py \
+                --model-path /workspace/models/Qwen/Qwen3-VL-8B-Instruct \
+                --train-manifest /workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/train_natural.jsonl \
+                --validation-manifest /workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/pilot_validation_natural.jsonl \
+                --output-dir "/workspace/runs/qwen-followup-pilots-v1/${name}" \
+                --adaptation-scope "${scope}" \
+                --objective binary \
+                --max-train-examples 10001 \
+                --max-validation-examples 50 \
+                --max-steps 1000 \
+                --gradient-accumulation-steps 1 \
+                --per-device-train-batch-size 8 \
+                --per-device-eval-batch-size 8 \
+                --learning-rate "${rate}" \
+                --eval-steps 1000 \
+                --save-steps 1000 \
+                --save-total-limit 1 \
+                --report-to wandb \
+                --wandb-project ai-w380h-radiology-vlm \
+                --wandb-entity coreweave1 \
+                --run-name "followup-pilot-${name}" \
+                --seed 380
+          env:
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+            - name: WANDB_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: wandb-api-key
+                  key: WANDB_API_KEY
+            - name: WANDB_SILENT
+              value: "true"
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_DATASETS_OFFLINE
+              value: "1"
+            - name: TOKENIZERS_PARALLELISM
+              value: "false"
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+            - name: PYTORCH_CUDA_ALLOC_CONF
+              value: expandable_segments:True
+          resources:
+            requests:
+              cpu: "16"
+              memory: 96Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "32"
+              memory: 192Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: dshm
+              mountPath: /dev/shm
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-qwen-training-code-v5
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Gi
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

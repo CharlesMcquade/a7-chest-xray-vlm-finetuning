@@ -1,0 +1,64 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen-binary-checkpoint-select-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: qwen-binary-checkpoint-select-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: qwen-binary-checkpoint-select-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: cpu
+      containers:
+        - name: select
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /workspace/runtime/a7-train-v1/bin/python
+            - /opt/a7/select_qwen_checkpoint.py
+          args:
+            - --run-dir
+            - /workspace/runs/qwen-binary-full-v1
+            - --evaluation-root
+            - /workspace/runs/qwen-binary-checkpoint-validation-v1
+            - --validation-manifest
+            - /workspace/datasets/nih-chestxray14/prepared/v2/validation_balanced_500.jsonl
+            - --checkpoint-steps
+            - "500"
+            - "1000"
+            - "1500"
+            - "2000"
+            - "2500"
+            - --expected-max-steps
+            - "2500"
+            - --output-dir
+            - /workspace/runs/qwen-binary-checkpoint-selection-v1
+          resources:
+            requests:
+              cpu: "2"
+              memory: 4Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-qwen-checkpoint-select-code-v2
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

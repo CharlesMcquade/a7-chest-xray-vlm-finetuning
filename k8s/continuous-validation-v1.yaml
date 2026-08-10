@@ -1,0 +1,120 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: continuous-validation-v1
+  namespace: a7-radiology-vlm
+  labels:
+    app.kubernetes.io/name: continuous-validation-v1
+    app.kubernetes.io/part-of: a7-radiology-vlm
+spec:
+  completions: 7
+  parallelism: 7
+  completionMode: Indexed
+  backoffLimitPerIndex: 0
+  maxFailedIndexes: 0
+  activeDeadlineSeconds: 2400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: continuous-validation-v1
+        app.kubernetes.io/part-of: a7-radiology-vlm
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        example.org/node-pool: h100
+      containers:
+        - name: score
+          image: nvcr.io/nvidia/pytorch@sha256:025d9b102b5436d4af8af58f12c6a46b7e5d16f19543b1d2cc4446bf2650b4f1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+          args:
+            - |
+              names=(
+                adapted-real-standard
+                adapted-shuffled-standard
+                adapted-blank-standard
+                adapted-real-clinical
+                adapted-real-direct
+                medgemma-zero-shot-real-standard
+                qwen-zero-shot-real-standard
+              )
+              models=(
+                medgemma medgemma medgemma medgemma medgemma medgemma qwen
+              )
+              model_paths=(
+                /workspace/models/google/medgemma-27b-it
+                /workspace/models/google/medgemma-27b-it
+                /workspace/models/google/medgemma-27b-it
+                /workspace/models/google/medgemma-27b-it
+                /workspace/models/google/medgemma-27b-it
+                /workspace/models/google/medgemma-27b-it
+                /workspace/models/Qwen/Qwen3-VL-8B-Instruct
+              )
+              conditions=(
+                real shuffled blank real real real real
+              )
+              prompt_variants=(
+                standard standard standard clinical direct standard standard
+              )
+              extra_args=()
+              if [[ "$JOB_COMPLETION_INDEX" -le 4 ]]; then
+                extra_args+=(
+                  --adapter-path
+                  /workspace/runs/medgemma-qlora-full-v2/checkpoints/checkpoint-100
+                )
+              fi
+              if [[ "$JOB_COMPLETION_INDEX" -le 5 ]]; then
+                extra_args+=(--load-in-4bit)
+              fi
+              exec /workspace/runtime/a7-train-v1/bin/python \
+                /opt/a7/binary_logit_eval.py \
+                --model "${models[$JOB_COMPLETION_INDEX]}" \
+                --model-path "${model_paths[$JOB_COMPLETION_INDEX]}" \
+                --manifest /workspace/datasets/nih-chestxray14/prepared/v2/validation_balanced_500.jsonl \
+                --output-dir "/workspace/runs/continuous-validation-v1/${names[$JOB_COMPLETION_INDEX]}" \
+                --condition "${conditions[$JOB_COMPLETION_INDEX]}" \
+                --prompt-variant "${prompt_variants[$JOB_COMPLETION_INDEX]}" \
+                --max-examples 500 \
+                --seed 380 \
+                "${extra_args[@]}"
+          env:
+            - name: JOB_COMPLETION_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HF_DATASETS_OFFLINE
+              value: "1"
+            - name: TOKENIZERS_PARALLELISM
+              value: "false"
+            - name: HF_HOME
+              value: /workspace/.cache/huggingface
+          resources:
+            requests:
+              cpu: "8"
+              memory: 64Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "16"
+              memory: 128Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: code
+              mountPath: /opt/a7
+              readOnly: true
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: code
+          configMap:
+            name: a7-continuous-score-code-v1
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: a7-radiology-workspace

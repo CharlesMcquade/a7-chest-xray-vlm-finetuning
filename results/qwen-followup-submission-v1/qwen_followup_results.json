@@ -1,0 +1,203 @@
+{
+  "authorization_key": "confirmation_authorized",
+  "authorization_path": "/workspace/runs/qwen-followup-lock-v1/qwen_followup_lock.json",
+  "authorization_sha256": "3fa4ecc7b38170725e1cd68d1473260dd70aa639edf6004b15edc6fd5b18370a",
+  "bootstrap_95_ci": {
+    "macro_auprc": {
+      "lower_95": 0.12995509973372618,
+      "median": 0.14851814710087607,
+      "upper_95": 0.16628463921421227
+    },
+    "macro_auroc": {
+      "lower_95": 0.6820397720659938,
+      "median": 0.7112675366375745,
+      "upper_95": 0.7359822113299155
+    },
+    "method": "patient-block percentile bootstrap",
+    "per_finding": {
+      "atelectasis": {
+        "auprc": {
+          "lower_95": 0.15446221656732542,
+          "median": 0.1868349393495216,
+          "upper_95": 0.22144058017625334
+        },
+        "auroc": {
+          "lower_95": 0.7019221579998074,
+          "median": 0.7340677792967727,
+          "upper_95": 0.7623371498965729
+        }
+      },
+      "cardiomegaly": {
+        "auprc": {
+          "lower_95": 0.014325112964611354,
+          "median": 0.026368813627925047,
+          "upper_95": 0.04663976850499693
+        },
+        "auroc": {
+          "lower_95": 0.5339630964010401,
+          "median": 0.6128608175758247,
+          "upper_95": 0.6897013757471612
+        }
+      },
+      "effusion": {
+        "auprc": {
+          "lower_95": 0.29860485373740436,
+          "median": 0.36399493153874185,
+          "upper_95": 0.4278626116230442
+        },
+        "auroc": {
+          "lower_95": 0.8070272481221593,
+          "median": 0.8335441875392224,
+          "upper_95": 0.8592711568245264
+        }
+      },
+      "mass": {
+        "auprc": {
+          "lower_95": 0.0721531171126721,
+          "median": 0.11840670572978096,
+          "upper_95": 0.16693140865973688
+        },
+        "auroc": {
+          "lower_95": 0.6366180323240708,
+          "median": 0.6953720734733875,
+          "upper_95": 0.7429717870535459
+        }
+      },
+      "pneumothorax": {
+        "auprc": {
+          "lower_95": 0.024736995232535263,
+          "median": 0.04211229416987461,
+          "upper_95": 0.06703540416300326
+        },
+        "auroc": {
+          "lower_95": 0.6022066186355289,
+          "median": 0.6815890649073766,
+          "upper_95": 0.7576623580460055
+        }
+      }
+    },
+    "replicates": 1000,
+    "seed": 380
+  },
+  "dataset": "NIH ChestX-ray14",
+  "evaluation_split": "qwen_followup_confirmation",
+  "exact_set_match": 0.5902458524885069,
+  "examples": 5003,
+  "formal_lock_path": "/workspace/runs/qwen-followup-lock-v1/qwen_followup_lock.json",
+  "formal_lock_sha256": "3fa4ecc7b38170725e1cd68d1473260dd70aa639edf6004b15edc6fd5b18370a",
+  "generated_at": "2026-07-31T07:06:17.966519+00:00",
+  "macro_auprc": 0.14630489329824245,
+  "macro_auroc": 0.71129411350001,
+  "macro_f1": 0.18434263159301645,
+  "manifest_path": "/workspace/datasets/nih-chestxray14/prepared/qwen-followup-v1/confirmation_natural.jsonl",
+  "manifest_sha256": "2a482d1ad102913ff16476018b4433649ee078b73d1ccef928d152aefdb39a39",
+  "mean_brier": 0.04253612314920415,
+  "mean_ece_10_bin": 0.024887806454060225,
+  "model_name": "qwen3-vl-8b-followup",
+  "official_test_split_used": false,
+  "patients": 1949,
+  "per_finding": {
+    "atelectasis": {
+      "auprc": 0.18511753474345755,
+      "auroc": 0.73293481151283,
+      "brier": 0.08035909860906537,
+      "ece_10_bin": 0.05009865654640268,
+      "f1": 0.2742636407532593,
+      "false_negative": 147,
+      "false_positive": 1356,
+      "positives": 431,
+      "precision": 0.17317073170731706,
+      "prevalence": 0.08614831101339196,
+      "sensitivity": 0.6589327146171694,
+      "specificity": 0.7034120734908137,
+      "threshold": 0.16451644897460938,
+      "true_negative": 3216,
+      "true_positive": 284
+    },
+    "cardiomegaly": {
+      "auprc": 0.025004517644657363,
+      "auroc": 0.6139509332744091,
+      "brier": 0.01449682182789991,
+      "ece_10_bin": 0.02039045379233705,
+      "f1": 0.0,
+      "false_negative": 66,
+      "false_positive": 14,
+      "positives": 66,
+      "precision": 0.0,
+      "prevalence": 0.01319208474915051,
+      "sensitivity": 0.0,
+      "specificity": 0.9971642697994734,
+      "threshold": 0.29421496391296387,
+      "true_negative": 4923,
+      "true_positive": 0
+    },
+    "effusion": {
+      "auprc": 0.36383600826260154,
+      "auroc": 0.8341275518902457,
+      "brier": 0.06317218710147142,
+      "ece_10_bin": 0.032984638884950256,
+      "f1": 0.39563106796116504,
+      "false_negative": 226,
+      "false_positive": 272,
+      "positives": 389,
+      "precision": 0.37471264367816093,
+      "prevalence": 0.07775334799120527,
+      "sensitivity": 0.4190231362467866,
+      "specificity": 0.941048981361075,
+      "threshold": 0.4073334336280823,
+      "true_negative": 4342,
+      "true_positive": 163
+    },
+    "mass": {
+      "auprc": 0.11720405119951732,
+      "auroc": 0.6943576099016513,
+      "brier": 0.03612614781969661,
+      "ece_10_bin": 0.012449348885149016,
+      "f1": 0.15973741794310722,
+      "false_negative": 120,
+      "false_positive": 648,
+      "positives": 193,
+      "precision": 0.10124826629680998,
+      "prevalence": 0.0385768538876674,
+      "sensitivity": 0.37823834196891193,
+      "specificity": 0.8652806652806653,
+      "threshold": 0.09534946084022522,
+      "true_negative": 4162,
+      "true_positive": 73
+    },
+    "pneumothorax": {
+      "auprc": 0.04036235464097841,
+      "auroc": 0.681099660920914,
+      "brier": 0.018526360387887453,
+      "ece_10_bin": 0.00851593416146212,
+      "f1": 0.09208103130755065,
+      "false_negative": 67,
+      "false_positive": 426,
+      "positives": 92,
+      "precision": 0.05543237250554324,
+      "prevalence": 0.018388966620027983,
+      "sensitivity": 0.2717391304347826,
+      "specificity": 0.9132559560171044,
+      "threshold": 0.06008664518594742,
+      "true_negative": 4485,
+      "true_positive": 25
+    }
+  },
+  "prediction_shard_sha256": {
+    "0": "983fee259bd75e6505876ce3e4a2d627195deaee630bb55ab8b568fa44238060",
+    "1": "412a981b2b890ed388aee2707d5004f4c53529991b79a046ab12c3bae43c479e",
+    "2": "0f641a61b48e495a9b8020fca4b956b9db54958da9a927b362b61331724d524c",
+    "3": "d7673d0472817825df8462cf75daa51af592e1864af487a500753573fd4327c0",
+    "4": "9aea3cf08e1ea5bec2b89aeb395756991d70f50e20eadb24d944e42e91e92aea",
+    "5": "b9eba51142b530974ddc94e3b31208143df6dc5962d6534e33122c1e3a6c12d8",
+    "6": "08011ab61ebe7b3edf4b684cd369312e1285be5bc051ce376c0c872b8780f527",
+    "7": "7bdddaa351ec2d310f08807c6446f2628b0b3c9edc30a581cf1216e62a6f4d56"
+  },
+  "thresholds": {
+    "atelectasis": 0.16451644897460938,
+    "cardiomegaly": 0.29421496391296387,
+    "effusion": 0.4073334336280823,
+    "mass": 0.09534946084022522,
+    "pneumothorax": 0.06008664518594742
+  }
+}
